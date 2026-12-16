@@ -43,13 +43,13 @@ export const ScholarshipModal: React.FC<ScholarshipModalProps> = ({
           </button>
           <div className="flex items-center gap-2 text-[#f4b83e] text-xs font-bold uppercase tracking-wider mb-1">
             <GraduationCap className="w-4 h-4" />
-            <span>Furaha Academic Pathways</span>
+            <span>Sponsor a student</span>
           </div>
           <h3 className="text-2xl sm:text-3xl font-black font-display text-white">
-            Furaha Scholarship Program
+            Sponsor a student’s schooling
           </h3>
           <p className="text-xs sm:text-sm text-white/85 mt-1">
-            Breaking the cycle of poverty by providing tuition, books, uniforms, and mentorship.
+            Pay a child’s school fees, uniform and books, term by term.
           </p>
         </div>
 
@@ -79,32 +79,23 @@ export const ScholarshipModal: React.FC<ScholarshipModalProps> = ({
           ) : (
             <>
               {/* How it works */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="bg-[#faedd0]/40 p-4 rounded-2xl border border-[#faedd0] text-center">
                   <div className="w-8 h-8 rounded-full bg-[#893d2d] text-white flex items-center justify-center mx-auto mb-2 font-bold text-xs">
                     1
                   </div>
-                  <h5 className="font-bold text-xs text-[#893d2d] uppercase">Identification</h5>
-                  <p className="text-[11px] text-gray-600 mt-1 leading-snug">
-                    Identifying vulnerable orphans and high-potential students in risk zones.
-                  </p>
-                </div>
-                <div className="bg-[#faedd0]/40 p-4 rounded-2xl border border-[#faedd0] text-center">
-                  <div className="w-8 h-8 rounded-full bg-[#893d2d] text-white flex items-center justify-center mx-auto mb-2 font-bold text-xs">
-                    2
-                  </div>
-                  <h5 className="font-bold text-xs text-[#893d2d] uppercase">Full Equipping</h5>
+                  <h5 className="font-bold text-xs text-[#893d2d] uppercase">Everything for school</h5>
                   <p className="text-[11px] text-gray-600 mt-1 leading-snug">
                     School fees, uniforms, textbooks, shoes, meals, and medical coverage.
                   </p>
                 </div>
                 <div className="bg-[#faedd0]/40 p-4 rounded-2xl border border-[#faedd0] text-center">
                   <div className="w-8 h-8 rounded-full bg-[#893d2d] text-white flex items-center justify-center mx-auto mb-2 font-bold text-xs">
-                    3
+                    2
                   </div>
-                  <h5 className="font-bold text-xs text-[#893d2d] uppercase">Christian Mentorship</h5>
+                  <h5 className="font-bold text-xs text-[#893d2d] uppercase">Someone to check in</h5>
                   <p className="text-[11px] text-gray-600 mt-1 leading-snug">
-                    Spiritual discipleship and career guidance throughout secondary school.
+                    Prayer and guidance through secondary school.
                   </p>
                 </div>
               </div>
@@ -118,7 +109,7 @@ export const ScholarshipModal: React.FC<ScholarshipModalProps> = ({
                 <div className="space-y-2.5 text-xs">
                   <div className="flex items-center justify-between p-3 rounded-xl bg-gray-50 border border-gray-100">
                     <div>
-                      <p className="font-bold text-gray-900">Primary Student Equipping</p>
+                      <p className="font-bold text-gray-900">Primary school pupil</p>
                       <p className="text-gray-500">Uniforms, books, meals & learning essentials</p>
                     </div>
                     <span className="font-black text-[#893d2d] text-sm">$35/mo</span>
@@ -126,7 +117,7 @@ export const ScholarshipModal: React.FC<ScholarshipModalProps> = ({
                   <div className="flex items-center justify-between p-3 rounded-xl bg-[#fef8f0] border border-[#f7e4b7]">
                     <div>
                       <p className="font-bold text-gray-900">Secondary Boarding & Tuition</p>
-                      <p className="text-gray-500">Full high school tuition, room & board, mentorship</p>
+                      <p className="text-gray-500">Secondary school fees and boarding</p>
                     </div>
                     <span className="font-black text-[#893d2d] text-sm">$65/mo</span>
                   </div>
@@ -136,7 +127,7 @@ export const ScholarshipModal: React.FC<ScholarshipModalProps> = ({
               {/* Inquiry Form */}
               <form onSubmit={handleInquirySubmit} className="space-y-3.5">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-gray-600">
-                  Request a Student Profile to Sponsor
+                  Ask about sponsoring a student
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <input
@@ -161,7 +152,7 @@ export const ScholarshipModal: React.FC<ScholarshipModalProps> = ({
                     type="submit"
                     className="flex-1 bg-[#893d2d] hover:bg-[#733123] text-white py-3 rounded-xl font-bold text-xs uppercase tracking-wider shadow-sm transition-colors cursor-pointer"
                   >
-                    Match Me with a Student
+                    Ask about sponsoring
                   </button>
                   <button
                     type="button"

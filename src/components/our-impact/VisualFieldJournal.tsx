@@ -1,4 +1,5 @@
 import React from 'react';
+import { MEDIA } from '../../data/media';
 import { MapPin, Calendar, ArrowRight, BookOpen, Utensils, HeartHandshake, Compass } from 'lucide-react';
 import { FieldStory } from './StoryModal';
 
@@ -9,67 +10,63 @@ interface VisualFieldJournalProps {
 export const fieldStoriesData: FieldStory[] = [
   {
     id: 'field-1',
-    date: 'August 2026',
-    location: "Amani Children's Home",
+    date: 'September 2026',
+    location: 'Westhill · Kibera',
     category: 'Education',
-    title: 'A day of learning, care and community',
-    summary:
-      'Providing classroom textbooks, stationery sets, and school tuition backing for children so their daily study continues smoothly.',
+    title: 'New books at Westhill',
+    summary: 'Workbooks and textbooks for the pupils.',
     whatHappened:
-      'Educational supplies and classroom provisions were organized and delivered to the children at Amani to support ongoing school attendance.',
+      'We bought workbooks and textbooks for Westhill’s pupils.',
     fullStory:
-      'When families face steep economic barriers, basic schooling needs like textbooks and term fees are often out of reach. At Amani Children’s Home, Furaha walks alongside local caregivers to ensure every child has access to essential study materials and classroom guidance.',
-    image: '/images/DSCF0024.jpg',
-    imageAlt: "Children studying with books and educational supplies at Amani Children's Home in Kenya",
-    chips: ['Education', 'Amani', 'Kenya'],
+      'Books are one of the things families at Westhill struggle to buy, so they are one of the first things we pay for.',
+    image: MEDIA.workbooks.src,
+    imageAlt: MEDIA.workbooks.alt,
+    chips: ['Books', 'Westhill', 'Kibera'],
   },
   {
     id: 'field-2',
-    date: 'July 2026',
-    location: 'West Hill Community',
+    date: 'June 2023',
+    location: 'Westhill · Kibera',
     category: 'Nutrition',
-    title: 'Staple grain supplies and nutritious daily meals',
-    summary:
-      'Supplying staple dry goods including maize, beans, and fresh cooking staples to ensure reliable meal preparation for children.',
+    title: 'Lunch at Westhill',
+    summary: 'School lunch, June 2023.',
     whatHappened:
-      'Bulk nutrition provisions were coordinated with community leaders to replenish the food storage pantry for daily meal distribution.',
+      'Furaha helps pay for lunch at Westhill on school days.',
     fullStory:
-      'Children cannot concentrate in class when their stomachs are empty. Furaha collaborates directly with community partners to supply core staples that support balanced daily meals for developing minds and bodies.',
-    image: '/images/Nutrition.png',
-    imageAlt: 'Volunteers and caregivers organizing food boxes, nutritious meals and dry staples in Kenya',
-    chips: ['Nutrition', 'West Hill', 'Kenya'],
+      'The meals used to be cooked on an old stove in an iron shed. A new kitchen has since replaced it.',
+    image: MEDIA.lunchLane.src,
+    imageAlt: MEDIA.lunchLane.alt,
+    chips: ['Meals', 'Westhill', 'Kitchen'],
   },
   {
     id: 'field-3',
-    date: 'June 2026',
-    location: "Amani Children's Home · Kenya",
+    date: '2022',
+    location: 'Westhill · Kibera',
     category: 'Care',
-    title: 'Sanitation facility construction and clean washroom upgrades',
-    summary:
-      'Completed sanitary washroom blocks and clean water infrastructure to ensure dignified living conditions for residential children.',
+    title: 'New washrooms at Westhill',
+    summary: 'A new washroom block for the school.',
     whatHappened:
-      'Construction and plumbing repairs were finalized for modern, ventilated sanitation facilities at Amani Children’s Home.',
+      'Westhill’s old toilets were iron-sheet stalls. Someone had written “Girls toilet please” on one of them. They have been replaced with a stone block.',
     fullStory:
-      'Clean sanitation and hygiene facilities are essential for child health and human dignity. Furaha funded the completion of dedicated washroom blocks, reliable plumbing, and hygienic handwashing areas.',
-    image: '/images/video_frame_new_bathrooms.jpg',
-    imageAlt: 'Completed sanitation and clean washroom facility at Amani Children’s Home',
-    chips: ['Sanitation', 'Amani', 'Infrastructure'],
+      'Furaha supporters paid for it and local workers built it. The film on this page shows the build.',
+    image: MEDIA.washroomCollage.src,
+    imageAlt: MEDIA.washroomCollage.alt,
+    chips: ['Washrooms', 'Westhill', 'Before & after'],
   },
   {
     id: 'field-4',
-    date: 'May 2026',
-    location: 'Kenya Partner Centers',
+    date: 'April 2022',
+    location: 'Westhill · Kibera',
     category: 'Faith',
-    title: 'Youth Bible Study, Mentorship & Prayer Gatherings',
-    summary:
-      'Children and youth gathering for interactive scripture study, prayer circles, and Christ-centered mentorship.',
+    title: 'Bible charts at Westhill',
+    summary: 'From a classroom wall, April 2022.',
     whatHappened:
-      'Youth leaders and caregivers hosted weekly Bible fellowship, prayed over children and their families, and shared devotional encouragement.',
+      'Bible lessons are part of the school day at Westhill.',
     fullStory:
-      'Furaha is rooted in Christian faith and love. Beyond material aid, we believe nurturing hope and spiritual resilience in Christ transforms lives. Discipleship gatherings provide a safe, joyful environment where children learn scripture, build character, and know they are deeply loved by God.',
-    image: '/images/discipleship-kibera-church.jpg',
-    imageAlt: 'Children and youth gathered in Christian fellowship and discipleship at community church in Kenya',
-    chips: ['Discipleship', 'Mentorship', 'Kenya'],
+      'Furaha is a Christian ministry, and we support schools that teach the Bible alongside everything else.',
+    image: MEDIA.chartsBible.src,
+    imageAlt: MEDIA.chartsBible.alt,
+    chips: ['Faith', 'Westhill', 'Classroom'],
   },
 ];
 
@@ -83,13 +80,13 @@ export const VisualFieldJournal: React.FC<VisualFieldJournalProps> = ({
         {/* Section Header */}
         <div className="max-w-3xl mb-10 sm:mb-14">
           <span className="text-[#893d2d] text-xs font-bold uppercase tracking-wider block mb-2">
-            The Visual Field Journal
+            Updates
           </span>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#201a18] tracking-tight mb-3">
             From the field
           </h2>
           <p className="text-sm sm:text-base text-[#59524e] font-normal leading-relaxed">
-            Follow the people, places and practical work behind Furaha's mission.
+            Pick an update to see what was done.
           </p>
         </div>
 
@@ -330,7 +327,7 @@ export const VisualFieldJournal: React.FC<VisualFieldJournalProps> = ({
                       onClick={() => onSelectStory(fieldStoriesData[3])}
                       className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#f7e4b7] hover:text-white transition-colors cursor-pointer"
                     >
-                      <span>Read the full dispatch</span>
+                      <span>Read more</span>
                       <ArrowRight className="w-4 h-4" />
                     </button>
                   </div>

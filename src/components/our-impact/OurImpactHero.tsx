@@ -67,7 +67,7 @@ export const OurImpactHero: React.FC<OurImpactHeroProps> = ({
             <source srcSet="/images/classimage-1.webp" type="image/webp" />
             <img
               src="/images/classimage-1.jpeg"
-              alt="Community fellowship and children gathered in Kenya supported by Furaha Ministries"
+              alt="Teacher Salim pointing at the blackboard in a packed Westhill classroom"
               className="w-full h-full object-cover object-[center_35%] scale-[1.03] filter blur-[1px] sm:blur-[1.5px]"
               loading="eager"
               fetchPriority="high"

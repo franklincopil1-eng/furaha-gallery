@@ -68,7 +68,7 @@ export const WhoWeServePage: React.FC<WhoWeServePageProps> = ({
         onSecondaryCtaClick={scrollToCommunities}
         onNavigateToHome={onNavigateToHome}
         onSelectCommunity={(communityId) => {
-          if (communityId === 'west-hill' || communityId === 'amani' || communityId === 'cry-of-a-young-one') {
+          if (communityId === 'west-hill' || communityId === 'amani') {
             handleTabChange(communityId);
           } else {
             scrollToCommunities();

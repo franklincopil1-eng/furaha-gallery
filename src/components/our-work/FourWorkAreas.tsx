@@ -1,4 +1,5 @@
 import React from 'react';
+import { MEDIA } from '../../data/media';
 import { BookOpen, Utensils, HeartHandshake, Compass, ArrowRight, Check } from 'lucide-react';
 
 interface FourWorkAreasProps {
@@ -12,13 +13,13 @@ export const FourWorkAreas: React.FC<FourWorkAreasProps> = ({ onSupportArea }) =
       number: '01',
       pillarTag: 'LEARN',
       title: 'Education & School Support',
-      tagline: 'Supporting access to the classroom',
+      tagline: 'School fees and books',
       icon: BookOpen,
-      imageWebp: '/images/education-books-students.webp',
-      image: '/images/education-books-students.jpg',
-      imageAlt: 'Students engaged in classroom learning and holding study textbooks in Kenya',
+      imageWebp: MEDIA.colourfulTextbooks.webp,
+      image: MEDIA.colourfulTextbooks.src,
+      imageAlt: MEDIA.colourfulTextbooks.alt,
       description:
-        'When families struggle with basic school expenses, children risk missing class. Furaha provides practical educational assistance so children can attend school and keep learning.',
+        'When a family can’t pay the fees or buy a uniform, the child is sent home. We pay for those things.',
       activities: [
         'School fees and tuition assistance',
         'Textbooks and essential learning supplies',
@@ -33,18 +34,18 @@ export const FourWorkAreas: React.FC<FourWorkAreasProps> = ({ onSupportArea }) =
       number: '02',
       pillarTag: 'EAT',
       title: 'Nutrition & Food Support',
-      tagline: 'Providing consistent daily nourishment',
+      tagline: 'Meals',
       icon: Utensils,
-      imageWebp: '/images/Nutrition.webp',
-      image: '/images/Nutrition.png',
-      imageAlt: 'Food care, nutrition, and meal distribution in Kenya',
+      imageWebp: MEDIA.amaniLunchLawn.webp,
+      image: MEDIA.amaniLunchLawn.src,
+      imageAlt: MEDIA.amaniLunchLawn.alt,
       description:
-        'Consistent nourishment is essential for children to stay healthy and focus in school. Furaha helps supply staple foods and daily meals through partner centers and community programs.',
+        'We help pay for lunch at Westhill and food at Amani.',
       activities: [
-        'Daily meals for children in partner centers',
+        'School lunch at Westhill',
         'Essential food staples (maize, beans, rice)',
-        'Nutritional support for vulnerable households',
-        'Meal assistance during periods of high need',
+        'Food for Amani Children’s Home',
+        'Extra help when food runs short',
       ],
       ctaText: 'Support Nutrition',
       causeName: 'Nutrition',
@@ -54,39 +55,39 @@ export const FourWorkAreas: React.FC<FourWorkAreasProps> = ({ onSupportArea }) =
       number: '03',
       pillarTag: 'GROW',
       title: 'Care, Mentorship & Development',
-      tagline: 'Encouraging character and personal growth',
+      tagline: 'Care',
       icon: HeartHandshake,
-      imageWebp: '/images/field-community-5.webp',
-      image: '/images/field-community-5.jpg',
-      imageAlt: 'Community mentorship, fellowship, and care in Kenya',
+      imageWebp: MEDIA.girlsVisit.webp,
+      image: MEDIA.girlsVisit.src,
+      imageAlt: MEDIA.girlsVisit.alt,
       description:
-        'Alongside education and meals, young people need positive guidance, character development, and everyday care to build confidence and resilience.',
+        'We visit the children we support and stay in touch with their teachers and carers.',
       activities: [
-        'Mentorship and personal encouragement',
+        'Visits and check-ins',
         'Clothing and basic hygiene supplies',
-        'Life skills guidance',
-        'Safe spaces for study and fellowship',
+        'Advice as they get older',
+        'A quiet place to study',
       ],
       ctaText: 'Support Care & Mentorship',
-      causeName: 'Where Needed Most',
+      causeName: 'Care & Mentorship',
     },
     {
       id: 'believe',
       number: '04',
       pillarTag: 'BELIEVE',
       title: 'Christian Faith & Discipleship',
-      tagline: 'Sharing enduring hope in Jesus Christ',
+      tagline: 'Faith',
       icon: Compass,
-      imageWebp: '/images/discipleship-kibera-church.webp',
-      image: '/images/discipleship-kibera-church.jpg',
-      imageAlt: 'Furaha outreach, Sunday school, and children gathered in Christian fellowship and discipleship at community church in Kenya',
+      imageWebp: MEDIA.chartsBible.webp,
+      image: MEDIA.chartsBible.src,
+      imageAlt: MEDIA.chartsBible.alt,
       description:
-        'Furaha is rooted in Christian faith. We share the love of Jesus Christ through scripture engagement, prayer, and loving discipleship.',
+        'Furaha is a Christian ministry. Bible lessons and prayer are part of the school day, and part of life at the home.',
       activities: [
-        'Bibles and scripture reading materials',
-        'Prayer and spiritual encouragement',
-        'Youth fellowship and devotional gatherings',
-        'Faith-based mentorship and discipleship',
+        'Bibles',
+        'Prayer',
+        'Bible lessons at school',
+        'Prayer with the children on visits',
       ],
       ctaText: 'Support Faith & Discipleship',
       causeName: 'Discipleship',
@@ -100,13 +101,13 @@ export const FourWorkAreas: React.FC<FourWorkAreasProps> = ({ onSupportArea }) =
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
           <span className="text-[#893d2d] text-xs font-bold uppercase tracking-wider block mb-1.5">
-            Core Areas of Work
+            What we pay for
           </span>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#201a18] tracking-tight mb-2.5">
-            Four interconnected areas of support
+            Four areas
           </h2>
           <p className="text-xs sm:text-sm text-[#59524e] font-normal leading-relaxed">
-            Our initiatives in Kenya focus on these four practical dimensions of a child's wellbeing and growth.
+            Most gifts go to one of these.
           </p>
         </div>
 

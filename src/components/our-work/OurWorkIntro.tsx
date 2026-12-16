@@ -1,4 +1,5 @@
 import React from 'react';
+import { MEDIA } from '../../data/media';
 import { BookOpen, Utensils, HeartHandshake, Compass, ArrowDown, PackageCheck } from 'lucide-react';
 
 interface OurWorkIntroProps {
@@ -42,7 +43,7 @@ export const OurWorkIntro: React.FC<OurWorkIntroProps> = ({
       number: '02',
       title: 'EAT',
       subtitle: 'Daily Nutrition',
-      description: 'Staple foods, hot center meals, and household food security.',
+      description: 'School lunches, and food for the home and the family.',
       icon: Utensils,
     },
     {
@@ -50,7 +51,7 @@ export const OurWorkIntro: React.FC<OurWorkIntroProps> = ({
       number: '03',
       title: 'GROW',
       subtitle: 'Mentorship & Care',
-      description: 'Character coaching, hygiene supplies, and loving adult guidance.',
+      description: 'Visits, check-ins and basics like soap.',
       icon: HeartHandshake,
     },
     {
@@ -58,7 +59,7 @@ export const OurWorkIntro: React.FC<OurWorkIntroProps> = ({
       number: '04',
       title: 'BELIEVE',
       subtitle: 'Christian Faith',
-      description: 'Bibles, devotional gatherings, and enduring hope in Jesus Christ.',
+      description: 'Bible lessons and prayer.',
       icon: Compass,
     },
   ];
@@ -76,7 +77,7 @@ export const OurWorkIntro: React.FC<OurWorkIntroProps> = ({
           {/* Four Pillars Quick Spectrum Selector */}
           <div className="flex items-center gap-2 sm:gap-3 overflow-x-auto no-scrollbar py-0.5">
             <span className="text-[10px] font-mono tracking-widest text-[#893d2d] uppercase font-semibold hidden md:inline-block">
-              Pillars of Care:
+              Areas:
             </span>
             <div className="flex items-center gap-1.5 sm:gap-2">
               {pillars.map((pillar) => {
@@ -106,7 +107,7 @@ export const OurWorkIntro: React.FC<OurWorkIntroProps> = ({
             id="our-work-intro-explore-cta"
             onClick={handleExploreAreasClick}
             className="inline-flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs md:text-sm font-medium tracking-wider uppercase text-[#59524e] hover:text-[#893d2d] transition-colors cursor-pointer py-1 group focus-visible:outline-2 focus-visible:outline-[#893d2d] rounded shrink-0"
-            aria-label="Explore all 4 interconnected areas below"
+            aria-label="See all four areas below"
           >
             <span className="tracking-wider">Explore 4 Areas</span>
             <span className="text-[#893d2d] inline-block transition-transform duration-300 group-hover:translate-y-0.5">
@@ -123,10 +124,10 @@ export const OurWorkIntro: React.FC<OurWorkIntroProps> = ({
             <div className="relative rounded-2xl sm:rounded-3xl p-2 bg-[#fbf8f4] border border-[#ebdcd0] shadow-xs">
               <div className="relative rounded-xl sm:rounded-2xl overflow-hidden aspect-[4/3] bg-stone-100">
                 <picture>
-                  <source srcSet="/images/Nutrition.webp" type="image/webp" />
+                  <source srcSet={MEDIA.classFullRoom.webp} type="image/webp" />
                   <img
-                    src="/images/Nutrition.png"
-                    alt="Food packages and daily nutrition in Kenya supported by Furaha Ministries"
+                    src={MEDIA.classFullRoom.src}
+                    alt={MEDIA.classFullRoom.alt}
                     className="w-full h-full object-cover object-center"
                     loading="lazy"
                   />
@@ -135,11 +136,11 @@ export const OurWorkIntro: React.FC<OurWorkIntroProps> = ({
                 
                 <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-xs text-[#893d2d] text-xs font-semibold px-3 py-1 rounded-full shadow-2xs border border-[#ebdcd0] flex items-center gap-1.5">
                   <PackageCheck className="w-3.5 h-3.5 text-[#893d2d]" />
-                  <span>Direct Support & Supplies</span>
+                  <span>Westhill · Kibera</span>
                 </div>
 
                 <div className="absolute bottom-3 left-3 right-3 text-white text-[11px] font-medium leading-tight drop-shadow-xs">
-                  Food staples, school kits &amp; mentorship delivered directly to Kenyan partner centers
+                  {MEDIA.classFullRoom.title}
                 </div>
               </div>
             </div>
@@ -148,7 +149,7 @@ export const OurWorkIntro: React.FC<OurWorkIntroProps> = ({
           {/* Right Column: Grounded Human & Methodological Narrative */}
           <div className="lg:col-span-7 order-1 lg:order-2">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#893d2d]/10 text-[#893d2d] text-xs font-bold tracking-wider uppercase mb-3 border border-[#893d2d]/20">
-              <span>The Core Philosophy</span>
+              <span>Why we do more than pay fees</span>
             </div>
 
             <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold text-[#201a18] tracking-tight mb-3 leading-[1.2]">
@@ -156,7 +157,7 @@ export const OurWorkIntro: React.FC<OurWorkIntroProps> = ({
             </h2>
 
             <p className="text-base text-[#59524e] leading-relaxed mb-6 font-normal">
-              A child cannot learn on an empty stomach, and tuition alone cannot heal emotional distress. Furaha unites four interconnected pillars so children in Kenya receive whole-person care that lasts.
+              A child can&apos;t learn on an empty stomach, and paid fees don&apos;t help if no one notices she&apos;s struggling. So we do both: the practical things and the personal ones.
             </p>
 
             {/* 4 Pillars Strip (Distinctive from Who We Serve's 3 items) */}
@@ -191,7 +192,7 @@ export const OurWorkIntro: React.FC<OurWorkIntroProps> = ({
 
             <p className="text-xs text-[#717275] flex items-center gap-1.5 font-medium">
               <span className="w-1.5 h-1.5 rounded-full bg-[#893d2d]" />
-              <span>Each pillar is coordinated directly with Kenyan community leaders and caregiver staff.</span>
+              <span>We plan this with the teachers and carers.</span>
             </p>
           </div>
 

@@ -13,15 +13,15 @@ export const OurWorkFinalCTA: React.FC<OurWorkFinalCTAProps> = ({ onDonate, onCo
         
         {/* Eyebrow */}
         <span className="text-[#893d2d] text-xs font-bold uppercase tracking-wider block mb-1.5">
-          Join the Mission
+          Get involved
         </span>
 
         <h2 className="text-2xl sm:text-3xl font-bold text-[#201a18] tracking-tight mb-2 leading-tight">
-          Help make the work possible.
+          Help with this work
         </h2>
 
         <p className="text-xs sm:text-sm text-[#59524e] font-normal mb-6 max-w-md mx-auto leading-relaxed">
-          You can support Furaha through giving, prayer, volunteering or sharing the work with your community.
+          You can give, pray for the children, volunteer, or tell someone about Furaha.
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-3 max-w-sm mx-auto mb-5">

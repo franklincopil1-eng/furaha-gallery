@@ -46,16 +46,16 @@ export const MediaGrid: React.FC<MediaGridProps> = ({ items, onOpenLightbox, onN
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 sm:mb-10">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#893d2d]/10 text-[#893d2d] text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-2.5">
-              <span>Field Collection</span>
+              <span>All photos</span>
             </div>
             <h2 className="text-[36px] sm:text-[42px] lg:text-[46px] font-semibold text-[#893d2d] tracking-[-2px] mb-2 leading-tight">
-              Explore the Work
+              Every photo
             </h2>
             <h5 className="text-[16px] min-[360px]:text-[18px] sm:text-[22px] lg:text-[24px] font-semibold text-[#893d2d] mb-3 sm:mb-4 tracking-[-0.5px] sm:tracking-[-1px] leading-snug">
-              Everyday Impact Across Programs
+              Sorted by topic
             </h5>
             <p className="text-[#717275] text-[16px] leading-[1.65] font-light max-w-2xl">
-              Explore authentic field photography and video footage documenting programs shaping daily life across Furaha&apos;s communities.
+              Westhill in Kibera, Amani Children&apos;s Home, and a few other places we have visited. Tap any photo or video to see it larger.
             </p>
           </div>
 
@@ -106,7 +106,7 @@ export const MediaGrid: React.FC<MediaGridProps> = ({ items, onOpenLightbox, onN
               }`}
             >
               <Film className="w-3.5 h-3.5" />
-              <span>Field Videos</span>
+              <span>Videos</span>
               <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
                 mediaTypeFilter === 'video' ? 'bg-white/20 text-white' : 'bg-[#893d2d]/10 text-[#893d2d]'
               }`}>
@@ -122,7 +122,7 @@ export const MediaGrid: React.FC<MediaGridProps> = ({ items, onOpenLightbox, onN
               }`}
             >
               <ImageIcon className="w-3.5 h-3.5" />
-              <span>Photographs</span>
+              <span>Photos</span>
               <span className="text-[10px] px-1.5 py-0.2 bg-stone-100 rounded-full font-bold text-stone-600">
                 {totalPhotos}
               </span>
@@ -261,7 +261,7 @@ export const MediaGrid: React.FC<MediaGridProps> = ({ items, onOpenLightbox, onN
                       <div className="flex items-center gap-2 mb-1">
                         {isVideo && (
                           <span className="text-[10px] font-bold uppercase tracking-widest text-[#893d2d] bg-[#893d2d]/10 px-2 py-0.5 rounded-full">
-                            Video Documentary
+                            Video
                           </span>
                         )}
                       </div>

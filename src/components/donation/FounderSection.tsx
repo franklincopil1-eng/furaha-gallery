@@ -31,7 +31,7 @@ export const FounderSection: React.FC<FounderSectionProps> = ({ onLearnMore }) =
           {/* Founder Narrative */}
           <div className="lg:col-span-7">
             <span className="text-[#893d2d] text-xs font-bold uppercase tracking-wider block mb-1">
-              Leadership & Calling
+              Our founder
             </span>
 
             <h2 className="text-2xl sm:text-3xl font-bold text-[#201a18] tracking-tight mb-3">
@@ -40,10 +40,10 @@ export const FounderSection: React.FC<FounderSectionProps> = ({ onLearnMore }) =
 
             <div className="space-y-2.5 text-xs sm:text-sm text-[#59524e] leading-relaxed mb-5 font-normal">
               <p>
-                "As a young girl growing up in Kenya, I witnessed how quickly a child's education could be halted by unpaid fees, a missing uniform, or an empty stomach. Furaha was born out of a conviction to walk alongside these overlooked children, one by one."
+                &ldquo;As a young girl, I dreamed of caring for children in need. Though that vision evolved, God led me to help one child at a time. Through prayer and encouragement, He opened doors for me to serve, and Furaha became the gift through which I live out that calling.&rdquo;
               </p>
               <p>
-                "Furaha means <em>joy</em> in Swahili. Our heartbeat is to restore that joy through education, nourishment, mentorship, and the steadfast hope of Christ."
+                Furaha means <em>joy</em> in Swahili. That&apos;s what we want for every child we meet.
               </p>
             </div>
 

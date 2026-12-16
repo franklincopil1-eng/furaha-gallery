@@ -16,26 +16,26 @@ export const JourneyOfSupport: React.FC = () => {
   const steps = [
     {
       number: '1',
-      title: 'Identifying Needs',
-      description: 'Local caregivers, teachers, and community partners identify children facing school disruptions or food insecurity.',
+      title: 'We hear about a need',
+      description: 'A teacher or carer tells us a child is about to miss school, or is going hungry.',
       icon: Search,
     },
     {
       number: '2',
-      title: 'Coordinating Support',
-      description: 'Furaha collaborates directly with local leaders and homes to assess practical requirements.',
+      title: 'We agree what helps',
+      description: 'We talk it through with the school or the home and decide what will make the difference.',
       icon: Users,
     },
     {
       number: '3',
-      title: 'Direct Assistance',
-      description: 'Providing school fees, required textbooks, food staples, or basic essentials directly to children and partners.',
+      title: 'We pay for it',
+      description: 'We pay the fees or buy what is needed.',
       icon: Gift,
     },
     {
       number: '4',
-      title: 'Ongoing Encouragement',
-      description: 'Supporting continued learning, healthy nourishment, and Christian mentorship with dignity.',
+      title: 'We come back',
+      description: 'We check in again the next term.',
       icon: TrendingUp,
     },
   ];
@@ -50,10 +50,10 @@ export const JourneyOfSupport: React.FC = () => {
             Approach
           </span>
           <h2 className="text-2xl sm:text-3xl font-bold text-[#201a18] tracking-tight mb-2">
-            A typical journey of support
+            How support usually works
           </h2>
           <p className="text-xs sm:text-sm text-[#59524e] font-normal leading-relaxed">
-            How Furaha connects practical assistance with the real needs of children and partners in Kenya.
+            Roughly how it goes for one child.
           </p>
         </div>
 

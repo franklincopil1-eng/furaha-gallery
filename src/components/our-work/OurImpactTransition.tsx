@@ -11,15 +11,15 @@ export const OurImpactTransition: React.FC<OurImpactTransitionProps> = ({ onExpl
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         
         <span className="text-[#893d2d] text-xs font-bold uppercase tracking-wider block mb-1.5">
-          Outcomes & Evidence
+          Results
         </span>
 
         <h2 className="text-2xl sm:text-3xl font-bold text-[#201a18] tracking-tight mb-2">
-          What happens because of the work?
+          What has changed
         </h2>
 
         <p className="text-xs sm:text-sm text-[#59524e] font-normal leading-relaxed mb-6 max-w-xl mx-auto">
-          <strong>Our Work</strong> explains what Furaha does. <strong>Our Impact</strong> shows the projects, updates, stories and progress that result from that work.
+          Photos and short reports from Westhill and Amani.
         </p>
 
         {/* 2 Clear Pillars */}
@@ -30,7 +30,7 @@ export const OurImpactTransition: React.FC<OurImpactTransitionProps> = ({ onExpl
               <span>Our Work</span>
             </div>
             <p className="text-[11px] text-[#59524e]">
-              Activities, programs, and the holistic four-pillar approach in Kenya.
+              What we do, in four parts.
             </p>
           </div>
 
@@ -40,7 +40,7 @@ export const OurImpactTransition: React.FC<OurImpactTransitionProps> = ({ onExpl
               <span>Our Impact</span>
             </div>
             <p className="text-[11px] text-[#59524e]">
-              Documented updates, project reports, and stories from the field.
+              Photos and updates.
             </p>
           </div>
         </div>

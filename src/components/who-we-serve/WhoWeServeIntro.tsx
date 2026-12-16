@@ -1,4 +1,5 @@
 import React from 'react';
+import { MEDIA } from '../../data/media';
 import { BookOpen, Utensils, HeartHandshake, MapPin, ArrowDown } from 'lucide-react';
 
 interface WhoWeServeIntroProps {
@@ -79,10 +80,10 @@ export const WhoWeServeIntro: React.FC<WhoWeServeIntroProps> = ({
             <div className="relative rounded-2xl sm:rounded-3xl p-2 bg-[#fbf8f4] border border-[#ebdcd0] shadow-xs">
               <div className="relative rounded-xl sm:rounded-2xl overflow-hidden aspect-[4/3] bg-stone-100">
                 <picture>
-                  <source srcSet="/images/field-classroom-4.webp" type="image/webp" />
+                  <source srcSet={MEDIA.yardGathered.webp} type="image/webp" />
                   <img
-                    src="/images/field-classroom-4.jpg"
-                    alt="Community mentors and children in Kenya"
+                    src={MEDIA.yardGathered.src}
+                    alt={MEDIA.yardGathered.alt}
                     className="w-full h-full object-cover object-center"
                     loading="lazy"
                   />
@@ -90,10 +91,10 @@ export const WhoWeServeIntro: React.FC<WhoWeServeIntroProps> = ({
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
                 <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-xs text-[#893d2d] text-xs font-semibold px-3 py-1 rounded-full shadow-2xs border border-[#ebdcd0] flex items-center gap-1.5">
                   <MapPin className="w-3.5 h-3.5 text-[#893d2d]" />
-                  <span>Kenya Community Programs</span>
+                  <span>Westhill · Kibera, Nairobi</span>
                 </div>
                 <div className="absolute bottom-3 left-3 right-3 text-white text-[11px] font-medium leading-tight drop-shadow-xs">
-                  Working alongside local teachers, mentors, and caregivers in Kenya
+                  {MEDIA.yardGathered.title}
                 </div>
               </div>
             </div>
@@ -106,11 +107,11 @@ export const WhoWeServeIntro: React.FC<WhoWeServeIntroProps> = ({
             </div>
 
             <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold text-[#201a18] tracking-tight mb-3 leading-[1.2]">
-              Working directly with local partners in Kenya.
+              We work with the people on the ground.
             </h2>
 
             <p className="text-base text-[#59524e] leading-relaxed mb-6 font-normal">
-              Furaha works with children&apos;s homes, schools, and community leaders in Kenya to help children stay in school, receive regular meals, and grow with caring mentorship.
+              A school, a children&apos;s home and one family. The teachers and carers know the children best, so we work through them.
             </p>
 
             {/* Core Support Areas Strip */}
@@ -121,7 +122,7 @@ export const WhoWeServeIntro: React.FC<WhoWeServeIntroProps> = ({
                 </div>
                 <div>
                   <span className="text-xs font-bold text-[#201a18] block leading-tight">Education</span>
-                  <span className="text-[11px] text-[#717275] leading-snug block mt-0.5">School fees, exams &amp; classroom supplies</span>
+                  <span className="text-[11px] text-[#717275] leading-snug block mt-0.5">School fees, exams and books</span>
                 </div>
               </div>
 
@@ -131,7 +132,7 @@ export const WhoWeServeIntro: React.FC<WhoWeServeIntroProps> = ({
                 </div>
                 <div>
                   <span className="text-xs font-bold text-[#201a18] block leading-tight">Nutrition</span>
-                  <span className="text-[11px] text-[#717275] leading-snug block mt-0.5">Daily meals &amp; reliable food supplies</span>
+                  <span className="text-[11px] text-[#717275] leading-snug block mt-0.5">School lunches and food for the home</span>
                 </div>
               </div>
 
@@ -141,14 +142,14 @@ export const WhoWeServeIntro: React.FC<WhoWeServeIntroProps> = ({
                 </div>
                 <div>
                   <span className="text-xs font-bold text-[#201a18] block leading-tight">Mentorship</span>
-                  <span className="text-[11px] text-[#717275] leading-snug block mt-0.5">Care, guidance &amp; spiritual support</span>
+                  <span className="text-[11px] text-[#717275] leading-snug block mt-0.5">Visits and prayer</span>
                 </div>
               </div>
             </div>
 
             <p className="text-xs text-[#717275] flex items-center gap-1.5 font-medium">
               <span className="w-1.5 h-1.5 rounded-full bg-[#893d2d]" />
-              <span>Support is delivered directly to our partner schools and children&apos;s homes.</span>
+              <span>Gifts go straight to the school, the home or the family.</span>
             </p>
           </div>
 

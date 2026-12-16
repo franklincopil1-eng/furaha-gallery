@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { MEDIA } from '../../data/media';
 import { motion, AnimatePresence } from 'motion/react';
 import { BookOpen, Utensils, HeartHandshake, Compass, Layers, MapPin, ArrowRight } from 'lucide-react';
 import { FieldStory } from './StoryModal';
@@ -12,67 +13,63 @@ type CategoryFilter = 'ALL' | 'EDUCATION' | 'NUTRITION' | 'CARE' | 'FAITH';
 const archiveItems: FieldStory[] = [
   {
     id: 'archive-1',
-    date: 'August 2026',
-    location: "Amani Children's Home",
+    date: '2023',
+    location: 'Westhill · Kibera',
     category: 'Education',
-    title: 'Textbooks, stationery, and classroom support',
-    summary:
-      'Ensuring children have essential course books, writing materials, and tuition backing to participate in school.',
+    title: 'Purity and Gladys',
+    summary: 'From Westhill to secondary school.',
     whatHappened:
-      'Organized and delivered core learning supplies to students at Amani Children’s Home.',
+      'Purity and Gladys went through primary school at Westhill with Furaha’s support.',
     fullStory:
-      'Educational backing forms the foundation of sustainable development. Furaha provides practical school tuition support and learning supplies so children stay in class consistently.',
-    image: '/images/field-campus-7.jpg',
-    imageAlt: 'Students proudly holding new curriculum textbooks and learning supplies in Kenya',
-    chips: ['Education', 'Tuition', 'Kenya'],
+      'Both are now in secondary school.',
+    image: MEDIA.purityGladys.src,
+    imageAlt: MEDIA.purityGladys.alt,
+    chips: ['Education', 'Uniforms', 'Westhill'],
   },
   {
     id: 'archive-2',
-    date: 'July 2026',
-    location: 'West Hill',
+    date: '2026',
+    location: 'Westhill · Kibera',
     category: 'Nutrition',
-    title: 'Staple grain supplies and balanced meals',
-    summary:
-      'Delivering essential dry staples like maize, beans, and rice to partner community centers.',
+    title: 'New kitchen at Westhill',
+    summary: 'Replacing the old stove and shed.',
     whatHappened:
-      'Food supplies were delivered directly to local pantry stores to support daily meal preparation.',
+      'Westhill’s meals used to be cooked on an old stove in an iron shed. A new kitchen has been built in its place.',
     fullStory:
-      'Consistent nourishment supports physical health and school readiness. Furaha coordinates staple food relief with trusted local caregivers.',
-    image: '/images/field-community-6.jpg',
-    imageAlt: 'Community members receiving staple food aid and nutrition care in Kenya',
-    chips: ['Nutrition', 'Staple Food', 'West Hill'],
+      'The before and after photos are in the gallery.',
+    image: MEDIA.kitchenBeforeAfter.src,
+    imageAlt: MEDIA.kitchenBeforeAfter.alt,
+    chips: ['Meals', 'Kitchen', 'Before & after'],
   },
   {
     id: 'archive-3',
-    date: 'June 2026',
-    location: "Amani Children's Home · Kenya",
+    date: 'April 2025',
+    location: "Amani Children's Home",
     category: 'Care',
-    title: 'Modern washroom and sanitation facility completion',
-    summary:
-      'Providing clean, private sanitation blocks and plumbing infrastructure for residential children.',
+    title: 'Amani Children’s Home',
+    summary: 'Photos from April 2025.',
     whatHappened:
-      'Contractors and staff completed new ventilated washrooms and sanitary facilities at Amani Children’s Home.',
+      'Amani is a home for children who have lost their parents or cannot live with family.',
     fullStory:
-      'Clean water and hygienic sanitation are foundational to child safety, health, and dignity in residential care.',
-    image: '/images/video_frame_construction.jpg',
-    imageAlt: 'Sanitation facility construction and foundation progress at Amani Children’s Home',
-    chips: ['Facilities', 'Sanitation', 'Amani'],
+      'Furaha helps pay for the children’s schooling and meals.',
+    image: MEDIA.amaniChildrenCow.src,
+    imageAlt: MEDIA.amaniChildrenCow.alt,
+    chips: ['Care', 'Amani', 'Home'],
   },
   {
     id: 'archive-4',
-    date: 'May 2026',
-    location: 'Kenya Partner Centers',
+    date: 'September 2026',
+    location: 'Kibera, Nairobi',
     category: 'Faith',
-    title: 'Youth Bible Study and Christian discipleship',
-    summary:
-      'Sharing the Gospel, devotional scripture readings, and prayer circles alongside children and caregivers.',
+    title: 'Lessons in the church hall',
+    summary: 'New CEA Pentecost Church, Kibera.',
     whatHappened:
-      'Ministry partners and local mentors held prayer, Bible reading, and discipleship fellowship with children in Kenya.',
+      'We visited a class held in the hall of New CEA Pentecost Church in Kibera.',
     fullStory:
-      'Our Christian foundation reminds every child that they are deeply loved and created with purpose by God.',
-    image: '/images/field-outreach-16.jpg',
-    imageAlt: 'Furaha outreach, discipleship fellowship and ministry mentorship in Kenya',
-    chips: ['Faith', 'Discipleship', 'Kenya'],
+      'More photos from this visit are in the gallery.',
+    image: MEDIA.churchHallFront.src,
+    imageAlt: MEDIA.churchHallFront.alt,
+    chips: ['Faith', 'Church', 'Kibera'],
   },
 ];
 
@@ -103,13 +100,13 @@ export const ImpactByArea: React.FC<ImpactByAreaProps> = ({ onSelectStory }) => 
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
           <span className="text-[#893d2d] text-xs font-bold uppercase tracking-wider block mb-2">
-            Living Archive
+            Updates by area
           </span>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#201a18] tracking-tight mb-3">
             Impact by area
           </h2>
           <p className="text-sm sm:text-base text-[#59524e] font-normal leading-relaxed">
-            Filter through real dispatches and documented activities across our core pillars.
+            Choose an area to see what has been done.
           </p>
         </div>
 
@@ -185,7 +182,7 @@ export const ImpactByArea: React.FC<ImpactByAreaProps> = ({ onSelectStory }) => 
                     onClick={() => onSelectStory(item)}
                     className="w-full inline-flex items-center justify-between text-xs font-semibold text-[#893d2d] hover:text-[#733123] pt-3 border-t border-[#ebdcd0]/70 cursor-pointer"
                   >
-                    <span>Read dispatch</span>
+                    <span>Read more</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>

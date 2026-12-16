@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
+import { WASHROOM_FILM } from '../../data/media';
 import { motion, useScroll, useTransform, useReducedMotion } from 'motion/react';
 import { 
   Play, 
@@ -16,13 +17,14 @@ import {
   Image as ImageIcon
 } from 'lucide-react';
 
-const videoPosterFrame = '/images/classimage-1.jpeg';
-const videoOldLatrines = '/images/video_frame_old_bathrooms.jpg';
-const videoNeed = '/images/video_frame_need.jpg';
-const videoMaterials = '/images/video_frame_materials.jpg';
-const videoConstruction = '/images/video_frame_construction.jpg';
-const videoCarpentry = '/images/video_frame_carpentry.jpg';
-const videoNewBathrooms = '/images/video_frame_new_bathrooms.jpg';
+const videoPosterFrame = WASHROOM_FILM.poster;
+const videoOldLatrines = '/media/film-old-toilets.jpg';
+const videoNeed = '/media/film-girls-toilet.jpg';
+const videoMaterials = '/media/film-materials.jpg';
+const videoConstruction = '/media/film-walls.jpg';
+const videoCarpentry = '/media/film-doors.jpg';
+const videoNewBathrooms = '/media/film-new-block.jpg';
+const videoPupils = '/media/film-pupils.jpg';
 
 interface Chapter {
   time: number;
@@ -33,65 +35,17 @@ interface Chapter {
 }
 
 const CHAPTERS: Chapter[] = [
-  {
-    time: 0,
-    label: 'Old Bathrooms',
-    phase: '00:00',
-    description: 'Makeshift pit latrines with rusted corrugated iron and exposed drainage.',
-    image: videoOldLatrines,
-  },
-  {
-    time: 3,
-    label: 'The Need',
-    phase: '00:03',
-    description: 'Handwritten "Girls Toilet Please" on iron sheets showing urgent hygiene need.',
-    image: videoNeed,
-  },
-  {
-    time: 5,
-    label: 'Materials Arrive',
-    phase: '00:05',
-    description: 'Ceramic toilet fixtures, PVC piping, and timber lumber delivered to site.',
-    image: videoMaterials,
-  },
-  {
-    time: 7,
-    label: 'Construction Begins',
-    phase: '00:07',
-    description: 'Local stonemasons laying foundation stone blockwork and concrete lintels.',
-    image: videoConstruction,
-  },
-  {
-    time: 9.5,
-    label: 'Carpentry & Doors',
-    phase: '00:09',
-    description: 'Carpenters assembling solid wooden doors and roof framing for privacy.',
-    image: videoCarpentry,
-  },
-  {
-    time: 12,
-    label: 'New Bathrooms',
-    phase: '00:12',
-    description: 'Permanent plastered stone washrooms with secure doors and clean drainage.',
-    image: videoNewBathrooms,
-  },
-  {
-    time: 14.5,
-    label: 'Completed Facility',
-    phase: '00:14',
-    description: 'Permanent hygienic washrooms operating daily with clean water access.',
-    image: videoNewBathrooms,
-  },
+  { time: 0, label: 'The old toilets', phase: 'Before', description: 'Iron-sheet stalls with dirt floors.', image: videoOldLatrines },
+  { time: 18, label: '“Girls toilet please”', phase: 'Before', description: 'Written by hand on the iron sheets.', image: videoNeed },
+  { time: 26, label: 'Materials arrive', phase: 'Building', description: 'Toilet pans, timber and piping on site.', image: videoMaterials },
+  { time: 30, label: 'Walls go up', phase: 'Building', description: 'A local mason lays the stone walls.', image: videoConstruction },
+  { time: 37, label: 'Doors', phase: 'Building', description: 'A carpenter builds the timber doors.', image: videoCarpentry },
+  { time: 43, label: 'Finished', phase: 'After', description: 'The new plastered washroom block.', image: videoNewBathrooms },
+  { time: 49, label: 'The pupils', phase: 'After', description: 'The children the washrooms were built for.', image: videoPupils },
 ];
 
-// Direct uploaded video file sources
-const LOCAL_VIDEO_SOURCES = [
-  '/videos/community-washroom-transformation.mp4',
-  '/westhill_sanitation.mp4',
-  '/amani-sanitation.mp4',
-  '/video.mp4',
-  'westhill1 (5).mp4',
-];
+// The full film (parts 1–3 joined), 1:03.
+const LOCAL_VIDEO_SOURCES = [WASHROOM_FILM.src];
 const POSTER_FRAME = videoPosterFrame;
 
 export const FieldJournalVideoExperience: React.FC = () => {
@@ -260,20 +214,20 @@ export const FieldJournalVideoExperience: React.FC = () => {
           <div className="flex items-center gap-2 mb-2.5">
             <span className="inline-flex items-center gap-1.5 bg-[#893d2d]/30 text-[#f7e4b7] text-[11px] font-bold uppercase tracking-widest px-3 py-0.5 rounded-full border border-[#893d2d]/50">
               <Film className="w-3 h-3 text-[#ef802e]" />
-              <span>Real Field Documentary</span>
+              <span>Film</span>
             </span>
             <span className="text-[#a89e98] text-xs font-medium flex items-center gap-1">
               <MapPin className="w-3 h-3 text-[#893d2d]" />
-              <span>Amani School & Children’s Community · Kenya</span>
+              <span>Westhill Community School · Kibera</span>
             </span>
           </div>
 
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight leading-tight mb-3">
-            The Sanitation Project: From Groundwork to Clean Water
+            Building new washrooms at Westhill
           </h2>
 
           <p className="text-xs sm:text-sm md:text-base text-[#cfc8c2] font-light leading-relaxed">
-            Authentic field footage capturing the construction of permanent, dignified sanitation and wash facilities. Watch the progression from rusted makeshift latrines to new stone washrooms and grateful students.
+            A one-minute film of the build. Furaha supporters paid for it and local workers built it.
           </p>
         </div>
 
@@ -293,7 +247,7 @@ export const FieldJournalVideoExperience: React.FC = () => {
             onLoadedMetadata={handleLoadedMetadata}
             onEnded={handleVideoEnded}
             className="sr-only"
-            aria-label="Documentary field footage of toilet and sanitation facility construction in Kenya"
+            aria-label="Film of the new washrooms being built at Westhill, Kibera"
           >
             {LOCAL_VIDEO_SOURCES.map((src, i) => (
               <source key={i} src={src} type="video/mp4" />
@@ -321,7 +275,7 @@ export const FieldJournalVideoExperience: React.FC = () => {
                 <div className="relative w-full h-full overflow-hidden">
                   <img
                     src={videoOldLatrines}
-                    alt="Old makeshift pit latrine with rusted corrugated iron"
+                    alt="Old iron-sheet toilet stall with a dirt floor"
                     className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-black/25 group-hover:bg-black/10 transition-colors" />
@@ -329,12 +283,12 @@ export const FieldJournalVideoExperience: React.FC = () => {
                   {/* Window Editorial Tag */}
                   <div className="absolute top-3 left-3 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-md text-[10px] text-white font-mono tracking-wider flex items-center gap-1.5 border border-white/10">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#ef802e] animate-pulse" />
-                    <span>01 · OLD BATHROOMS (THE NEED)</span>
+                    <span>01 · BEFORE</span>
                   </div>
 
                   <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white/90">
                     <span className="text-[11px] font-medium bg-black/60 backdrop-blur-sm px-2 py-0.5 rounded">
-                      Rusted iron latrines ("Girls Toilet Please")
+                      Iron-sheet toilets, “Girls toilet please”
                     </span>
                     <span className="text-[10px] text-[#f7e4b7] flex items-center gap-1 bg-[#893d2d]/80 px-2 py-0.5 rounded">
                       <Play className="w-2.5 h-2.5 fill-current" />
@@ -360,18 +314,18 @@ export const FieldJournalVideoExperience: React.FC = () => {
                 <div className="relative w-full h-full overflow-hidden">
                   <img
                     src={videoConstruction}
-                    alt="Stonemasons building stone block walls and fitting timber doors"
+                    alt="A mason laying the stone walls of the new washroom block"
                     className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-black/25 group-hover:bg-black/10 transition-colors" />
 
                   <div className="absolute top-3 left-3 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-md text-[10px] text-white font-mono tracking-wider flex items-center gap-1.5 border border-white/10">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#ef802e]" />
-                    <span>02 · MASONRY & CARPENTRY</span>
+                    <span>02 · BUILDING</span>
                   </div>
 
                   <div className="absolute bottom-3 left-3 text-[11px] font-medium text-white/90 bg-black/60 backdrop-blur-sm px-2 py-0.5 rounded">
-                    Reinforced stone walls & timber doors
+                    Stone walls and timber doors
                   </div>
                 </div>
               </motion.div>
@@ -391,23 +345,23 @@ export const FieldJournalVideoExperience: React.FC = () => {
                 <div className="relative w-full h-full overflow-hidden">
                   <img
                     src={videoNewBathrooms}
-                    alt="Completed new sanitation washroom block"
+                    alt="The finished plastered washroom block with timber doors"
                     className="w-full h-full object-cover object-center group-hover:scale-103 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
 
                   <div className="absolute top-3 left-3 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-md text-[10px] text-white font-mono tracking-wider flex items-center gap-1.5 border border-white/10">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#893d2d]" />
-                    <span>03 · COMPLETED SANITATION FACILITY</span>
+                    <span>03 · AFTER</span>
                   </div>
 
                   <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between">
                     <span className="text-xs text-white font-semibold">
-                      Scroll or click to converge windows into the unified documentary film
+                      Click to watch the whole film
                     </span>
                     <span className="inline-flex items-center gap-1.5 text-xs text-[#f7e4b7] bg-white/15 backdrop-blur-sm px-3 py-1 rounded-full font-medium">
                       <Layers className="w-3.5 h-3.5 text-[#ef802e]" />
-                      <span>Converging 3 Perspectives</span>
+                      <span>Before and after</span>
                     </span>
                   </div>
                 </div>
@@ -426,7 +380,7 @@ export const FieldJournalVideoExperience: React.FC = () => {
               {!isPlaying && !isEnded && (
                 <img
                   src={CHAPTERS[activeChapterIndex]?.image || POSTER_FRAME}
-                  alt={CHAPTERS[activeChapterIndex]?.label || "Amani construction documentary footage"}
+                  alt={CHAPTERS[activeChapterIndex]?.label || "Westhill washroom film"}
                   className="w-full h-full object-cover object-center"
                 />
               )}
@@ -468,14 +422,14 @@ export const FieldJournalVideoExperience: React.FC = () => {
                   <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-4 sm:p-5 flex flex-col sm:flex-row sm:items-end justify-between gap-1 text-left">
                     <div>
                       <span className="text-xs sm:text-sm font-bold text-white tracking-wide block">
-                        Watch the Field Documentary Film
+                        Watch the film
                       </span>
                       <span className="text-[11px] sm:text-xs text-[#e0deda] font-light block line-clamp-1">
-                        Uncut record of the school sanitation and wash facility construction.
+                        The new washrooms at Westhill, from start to finish.
                       </span>
                     </div>
                     <span className="text-[11px] font-semibold text-[#f7e4b7] shrink-0">
-                      Click to play (0:27)
+                      Click to play (1:03)
                     </span>
                   </div>
                 </div>
@@ -488,10 +442,10 @@ export const FieldJournalVideoExperience: React.FC = () => {
                     <CheckCircle2 className="w-6 h-6" />
                   </div>
                   <h3 className="text-lg sm:text-xl font-bold text-white mb-1.5">
-                    Field Record Complete
+                    End of the film
                   </h3>
                   <p className="text-xs sm:text-sm text-[#cfc8c2] max-w-md mb-5 font-light leading-relaxed">
-                    Real sanitation infrastructure work completed in Kenya, safeguarding the health and dignity of children and teachers.
+                    The washrooms are now in use at Westhill.
                   </p>
                   <button
                     onClick={handleReplay}
@@ -593,9 +547,9 @@ export const FieldJournalVideoExperience: React.FC = () => {
             <div className="text-[11px] uppercase tracking-widest text-[#a89e98] font-bold mb-3 flex items-center justify-between">
               <span className="flex items-center gap-1.5">
                 <ImageIcon className="w-3.5 h-3.5 text-[#ef802e]" />
-                <span>Documentary Field Phases (Extracted from Video)</span>
+                <span>Moments from the film</span>
               </span>
-              <span className="text-[#f7e4b7] font-mono lowercase">00:17 uncut record</span>
+              <span className="text-[#f7e4b7] font-mono lowercase">1:03 film</span>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-2 sm:gap-2.5">

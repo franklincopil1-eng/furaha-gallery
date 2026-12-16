@@ -6,14 +6,14 @@ export const FurahaRole: React.FC = () => {
     {
       action: 'LEARN',
       title: 'Education',
-      desc: 'School fees, books & learning materials.',
+      desc: 'School fees and books',
       icon: BookOpen,
       color: 'text-amber-900 bg-amber-100/80',
     },
     {
       action: 'EAT',
       title: 'Nutrition',
-      desc: 'Daily meals and nutritional support.',
+      desc: 'Meals',
       icon: Utensils,
       color: 'text-orange-900 bg-orange-100/80',
     },
@@ -27,7 +27,7 @@ export const FurahaRole: React.FC = () => {
     {
       action: 'BELIEVE',
       title: 'Faith',
-      desc: 'Christ-centered hope and discipleship.',
+      desc: 'Bible lessons and prayer',
       icon: Compass,
       color: 'text-rose-900 bg-rose-100/80',
     },
@@ -47,13 +47,13 @@ export const FurahaRole: React.FC = () => {
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
           <span className="text-[#893d2d] text-xs font-bold uppercase tracking-wider block mb-1">
-            Our Approach
+            What we do
           </span>
           <h2 className="text-2xl sm:text-3xl font-bold text-[#201a18] tracking-tight mb-2">
-            That's where Furaha comes in.
+            Where Furaha helps
           </h2>
           <p className="text-sm sm:text-base text-[#59524e] font-normal leading-relaxed">
-            Furaha walks alongside overlooked children and young people, helping address practical needs while supporting their education, wellbeing and growth.
+            We pay school fees, buy books and help with meals, and we keep visiting the children we support.
           </p>
         </div>
 

@@ -124,7 +124,7 @@ export const StoryModal: React.FC<StoryModalProps> = ({
               {/* What Happened Section */}
               <div className="bg-[#faf8f5] p-4 rounded-2xl border border-[#ebdcd0] space-y-1.5">
                 <div className="text-xs font-bold uppercase tracking-wider text-[#893d2d]">
-                  What Happened On The Ground
+                  What happened
                 </div>
                 <p className="text-xs sm:text-sm text-[#201a18] leading-relaxed">
                   {story.whatHappened}
@@ -136,10 +136,10 @@ export const StoryModal: React.FC<StoryModalProps> = ({
                 {story.fullStory}
               </p>
 
-              {/* Evidence Chips */}
+              {/* Tags */}
               <div className="pt-2 border-t border-[#ebdcd0]/80">
                 <div className="text-[11px] font-semibold text-[#717275] uppercase tracking-wider mb-2">
-                  Evidence Chips
+                  Tags
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {story.chips.map((chip, i) => (

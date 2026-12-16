@@ -80,7 +80,7 @@ export const OurWorkHero: React.FC<OurWorkHeroProps> = ({
             <source srcSet="/images/Purity.webp" type="image/webp" />
             <img
               src="/images/Purity.jpg"
-              alt="Teacher Purity and students in Kenya supported by Furaha Ministries"
+              alt="Purity, a Westhill pupil, in her secondary-school uniform"
               className="w-full h-full object-cover object-[center_30%] scale-[1.03] filter blur-[1px] sm:blur-[1.5px]"
               loading="eager"
               fetchPriority="high"

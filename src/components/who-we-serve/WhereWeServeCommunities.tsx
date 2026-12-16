@@ -1,5 +1,6 @@
 import React from 'react';
 import { MapPin, ArrowRight } from 'lucide-react';
+import { MEDIA } from '../../data/media';
 
 interface WhereWeServeCommunitiesProps {
   onSupportCommunity?: (communityName: string) => void;
@@ -14,50 +15,34 @@ export const WhereWeServeCommunities: React.FC<WhereWeServeCommunitiesProps> = (
     {
       id: 'west-hill',
       name: 'West Hill School',
-      location: 'Central Kenya',
-      image: '/images/classimage-1.jpeg',
-      imageAlt: 'West Hill students wearing school uniforms in Kenya classroom',
-      description: 'A local learning center keeping vulnerable children enrolled through tuition aid, textbooks, uniforms, and mentorship led by Teacher Salim.',
-      whoWeServe: '120+ primary and junior secondary students facing financial barriers to continuing education.',
+      location: 'Kibera, Nairobi',
+      image: MEDIA.yardOverhead.src as string | null,
+      imageAlt: MEDIA.yardOverhead.alt,
+      description: 'A small school in Kibera, where Teacher Salim teaches the younger classes. We pay fees and buy books and uniforms so children aren’t sent home.',
+      whoWeServe: 'Pupils whose families can’t always pay the fees.',
       whatFurahaDoes: [
-        'Tuition fees, exams, and desk assistance',
-        'School uniforms, books, and learning stationery',
-        'Daily midday school meal program',
+        'School fees and exam fees',
+        'Uniforms, books and stationery',
+        'Help with school lunch',
         'Teacher guidance and remedial tutoring',
       ],
-      ctaText: 'Support West Hill',
+      ctaText: 'Support Westhill',
     },
     {
       id: 'amani',
       name: "Amani Children's Home",
-      location: 'Kiambu County, Kenya',
-      image: '/images/field-community-6.jpg',
-      imageAlt: "Children gathered in fellowship at Amani Children's Home",
-      description: "A permanent home in Kenya providing shelter, education, and family-style love for orphaned and vulnerable children.",
-      whoWeServe: '45+ full-time resident children and vulnerable youth needing housing, daily meals, and schooling.',
+      location: 'Kisumu, Kenya',
+      image: MEDIA.amaniChildrenCow.src as string | null,
+      imageAlt: MEDIA.amaniChildrenCow.alt,
+      description: "A home in Kisumu for children who’ve lost their parents or can’t live with family. We help pay for their schooling and meals.",
+      whoWeServe: 'Children who live at the home.',
       whatFurahaDoes: [
-        'Full school fees, exams, and classroom supplies',
-        '135 warm nutritious daily meals prepared fresh',
-        'Clean borehole water and safe cottage housing',
-        'Mentorship and spiritual encouragement',
+        'School fees',
+        'Daily meals',
+        'Food for the home',
+        'Prayer and Bible time',
       ],
       ctaText: "Support Amani",
-    },
-    {
-      id: 'cry-of-a-young-one',
-      name: 'Cry of a Young One',
-      location: 'Nairobi / Huruma, Kenya',
-      image: '/images/field-outreach-14.jpg',
-      imageAlt: 'Children supported by Cry of a Young One initiative in Nairobi',
-      description: 'A dedicated Nairobi initiative providing apartment living assistance and schooling support for 6 orphaned children whose parents passed away.',
-      whoWeServe: '6 orphaned siblings kept safe and united under one roof with stable living and academic care.',
-      whatFurahaDoes: [
-        'Apartment rent, domestic utilities, and living security',
-        'Full school tuition, uniforms, and books for each child',
-        'Daily warm nutritious meals and domestic groceries',
-        'Caring mentorship, guardian support, and spiritual care',
-      ],
-      ctaText: 'Support Cry of a Young One',
     },
   ];
 
@@ -68,13 +53,13 @@ export const WhereWeServeCommunities: React.FC<WhereWeServeCommunitiesProps> = (
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
           <span className="text-[#893d2d] text-xs font-bold uppercase tracking-wider block mb-1.5">
-            Partner Communities
+            Where we work
           </span>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#201a18] tracking-tight mb-2.5">
             Where we serve
           </h2>
           <p className="text-sm sm:text-base text-[#59524e] font-normal leading-relaxed">
-            Furaha partners directly with these local communities and homes in Kenya.
+            A school, a children’s home and one family, all in or near Nairobi.
           </p>
         </div>
 
@@ -94,19 +79,21 @@ export const WhereWeServeCommunities: React.FC<WhereWeServeCommunitiesProps> = (
                 {/* 1. Real Image */}
                 <div className="md:col-span-5">
                   <div className="relative rounded-xl sm:rounded-2xl overflow-hidden bg-stone-100 aspect-[4/3] border border-[#ebdcd0]">
-                    <picture>
-                      <source
-                        srcSet={community.image.replace(/\.(jpg|jpeg|png)$/i, '.webp')}
-                        type="image/webp"
-                      />
-                      <img
-                        src={community.image}
-                        alt={community.imageAlt}
-                        className="w-full h-full object-cover object-center"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </picture>
+                    {community.image ? (
+                      <picture>
+                        <source
+                          srcSet={community.image.replace(/\.(jpg|jpeg|png)$/i, '.webp')}
+                          type="image/webp"
+                        />
+                        <img
+                          src={community.image}
+                          alt={community.imageAlt}
+                          className="w-full h-full object-cover object-center"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </picture>
+                    ) : null}
                     <div className="absolute top-2.5 left-2.5 bg-white/95 text-[#893d2d] text-xs font-bold px-2.5 py-1 rounded-full shadow-xs flex items-center gap-1">
                       <MapPin className="w-3.5 h-3.5" />
                       <span>{community.location}</span>

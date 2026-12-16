@@ -29,7 +29,7 @@ export const TrustSection: React.FC<TrustSectionProps> = ({
             Accountability
           </span>
           <h2 className="text-2xl sm:text-3xl font-bold text-[#201a18] tracking-tight">
-            You deserve to know who you're giving to.
+            Who you are giving to
           </h2>
         </div>
 
@@ -48,7 +48,7 @@ export const TrustSection: React.FC<TrustSectionProps> = ({
               Kenya
             </h3>
             <p className="text-xs text-[#59524e] leading-relaxed">
-              Vulnerable children and underserved community programs in Kenya.
+              A school in Nairobi and a children’s home in Kisumu.
             </p>
           </div>
 
@@ -61,10 +61,10 @@ export const TrustSection: React.FC<TrustSectionProps> = ({
               What We Support
             </span>
             <h3 className="text-sm font-bold text-[#201a18] mb-0.5">
-              Holistic Care
+              School, food, care and faith
             </h3>
             <p className="text-xs text-[#59524e] leading-relaxed">
-              Education · Nutrition · Care · Faith
+              At Westhill and Amani
             </p>
           </div>
 
@@ -80,7 +80,7 @@ export const TrustSection: React.FC<TrustSectionProps> = ({
               Givebutter
             </h3>
             <p className="text-xs text-[#59524e] leading-relaxed">
-              Secure 256-bit encrypted giving with transparent receipts.
+              Givebutter handles the payment and emails you a receipt.
             </p>
           </div>
 

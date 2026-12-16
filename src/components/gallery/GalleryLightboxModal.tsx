@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { X, ChevronLeft, ChevronRight, Share2, Check, ZoomIn, ZoomOut, MapPin, Play, Film, Heart } from 'lucide-react';
+import { WASHROOM_FILM } from '../../data/media';
 import { GalleryItem, getCauseForCategory } from './galleryData';
 
 interface GalleryLightboxModalProps {
@@ -12,14 +13,8 @@ interface GalleryLightboxModalProps {
   onNavigateToDonate?: (cause?: string) => void;
 }
 
-const VIDEO_CHAPTERS = [
-  { time: 0, label: '0:00 Old Latrines' },
-  { time: 4, label: '0:04 The Need' },
-  { time: 7, label: '0:07 Materials Arrive' },
-  { time: 11, label: '0:11 Framing & Masonry' },
-  { time: 15, label: '0:15 Carpentry Works' },
-  { time: 19, label: '0:19 Clean Washrooms' },
-];
+const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const VIDEO_CHAPTERS = WASHROOM_FILM.chapters.map((c) => ({ time: c.time, label: `${fmt(c.time)} ${c.label}` }));
 
 export const GalleryLightboxModal: React.FC<GalleryLightboxModalProps> = ({
   item,
@@ -175,15 +170,12 @@ export const GalleryLightboxModal: React.FC<GalleryLightboxModalProps> = ({
                   className="w-full h-full object-contain"
                 >
                   <source src={item.src} type="video/mp4" />
-                  <source src="/videos/community-washroom-transformation.mp4" type="video/mp4" />
-                  <source src="/westhill_sanitation.mp4" type="video/mp4" />
-                  <source src="/amani-sanitation.mp4" type="video/mp4" />
-                  <source src="/video.mp4" type="video/mp4" />
                   Your browser does not support the video tag.
                 </video>
               </div>
 
-              {/* Documentary chapter jump bar */}
+              {/* Documentary chapter jump bar (washroom film only) */}
+              {item.src === WASHROOM_FILM.src && (
               <div className="mt-3 w-full flex items-center justify-center gap-1.5 overflow-x-auto py-1 px-2 no-scrollbar">
                 <span className="text-[11px] font-bold text-[#f7e4b7] uppercase tracking-wider mr-1 shrink-0 flex items-center gap-1">
                   <Film className="w-3 h-3 text-[#ef802e]" /> Chapters:
@@ -198,6 +190,7 @@ export const GalleryLightboxModal: React.FC<GalleryLightboxModalProps> = ({
                   </button>
                 ))}
               </div>
+              )}
             </div>
           ) : (
             <div className="relative inline-block">
@@ -231,7 +224,7 @@ export const GalleryLightboxModal: React.FC<GalleryLightboxModalProps> = ({
             {isVideo && (
               <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/60 text-[#f7e4b7] text-[11px] font-semibold border border-white/15">
                 <Play className="w-3 h-3 fill-current text-[#ef802e]" />
-                {item.duration || '0:27'}
+                {item.duration}
               </span>
             )}
           </div>
@@ -258,7 +251,7 @@ export const GalleryLightboxModal: React.FC<GalleryLightboxModalProps> = ({
               <div className="mt-4 pt-3.5 border-t border-white/15 w-full max-w-lg flex flex-col sm:flex-row items-center justify-between gap-3 bg-white/10 backdrop-blur-md rounded-xl px-4 py-3 border border-white/15 shadow-lg">
                 <div className="text-left text-xs text-white/90">
                   <span className="text-[#f7e4b7] font-bold block text-[11px] uppercase tracking-wider mb-0.5">
-                    Direct Field Impact
+                    What your gift does
                   </span>
                   <span className="text-white/80 line-clamp-1">{causeInfo.impactNote}</span>
                 </div>

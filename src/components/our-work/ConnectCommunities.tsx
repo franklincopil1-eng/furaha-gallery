@@ -9,12 +9,12 @@ export const ConnectCommunities: React.FC<ConnectCommunitiesProps> = ({ onNaviga
   const partnerSummaries = [
     {
       name: "Amani Children's Home",
-      role: 'Residential care, education support, and daily nutrition for vulnerable children.',
+      role: 'A home for children without parents. We help with school and meals.',
       icon: Home,
     },
     {
-      name: 'West Hill Community',
-      role: 'Community learning support, study resources, and assistance for local students.',
+      name: 'Westhill Community School',
+      role: 'Teacher Salim’s school in Kibera. We help with fees, books and lunch.',
       icon: School,
     },
   ];
@@ -28,11 +28,11 @@ export const ConnectCommunities: React.FC<ConnectCommunitiesProps> = ({ onNaviga
         </span>
 
         <h2 className="text-2xl sm:text-3xl font-bold text-[#201a18] tracking-tight mb-2">
-          The work happens in real communities.
+          Where we work
         </h2>
 
         <p className="text-xs sm:text-sm text-[#59524e] leading-relaxed mb-6 max-w-xl mx-auto font-normal">
-          Furaha walks alongside local partners, caregivers, and children across partner locations in Kenya.
+          A school in Nairobi and a children’s home in Kisumu.
         </p>
 
         {/* Compact Community Cards */}
@@ -66,7 +66,7 @@ export const ConnectCommunities: React.FC<ConnectCommunitiesProps> = ({ onNaviga
         <div className="inline-flex flex-col sm:flex-row items-center gap-3 bg-white p-3.5 sm:p-4 rounded-2xl border border-[#ebdcd0] shadow-xs max-w-xl mx-auto">
           <div className="text-left text-xs text-[#59524e]">
             <strong className="text-[#201a18] block">Who We Serve</strong>
-            <span>Explore the homes, communities, and partner locations in detail.</span>
+            <span>More about each place, and how to give to it.</span>
           </div>
           <button
             onClick={onNavigateToWhoWeServe}

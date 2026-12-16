@@ -1,4 +1,5 @@
 import React from 'react';
+import { MEDIA } from '../../data/media';
 import { MapPin, Camera, ArrowRight, Film } from 'lucide-react';
 
 interface OnTheGroundGalleryProps {
@@ -12,42 +13,46 @@ export const OnTheGroundGallery: React.FC<OnTheGroundGalleryProps> = ({
     {
       id: 1,
       elementId: 'ground-gallery-education',
-      title: 'Classroom & Learning Support',
+      title: 'Books for the term',
       category: 'Education',
-      location: 'West Hill · Kenya',
-      image: '/images/education-books-students.jpg',
-      imageWebp: '/images/education-books-students.webp',
-      caption: 'Textbooks, course supplies, and fee assistance for primary students.',
+      location: "Westhill · Kibera",
+      image: MEDIA.workbooks.src,
+      imageWebp: MEDIA.workbooks.webp,
+      alt: MEDIA.workbooks.alt,
+      caption: MEDIA.workbooks.caption,
     },
     {
       id: 2,
       elementId: 'ground-gallery-nutrition',
-      title: 'Food & Nutrition Support',
-      category: 'Nutrition',
-      location: 'Kenya',
-      image: '/images/Nutrition.png',
-      imageWebp: '/images/Nutrition.webp',
-      caption: 'Warm lunches and staple food distributions across communities.',
+      title: MEDIA.lunchPlates.title,
+      category: 'Meals',
+      location: 'Westhill · Kibera',
+      image: MEDIA.lunchPlates.src,
+      imageWebp: MEDIA.lunchPlates.webp,
+      alt: MEDIA.lunchPlates.alt,
+      caption: MEDIA.lunchPlates.caption,
     },
     {
       id: 3,
       elementId: 'ground-gallery-facilities',
-      title: 'Facility & Sanitation Infrastructure',
-      category: 'Facilities',
-      location: "Amani Children's Home · Kenya",
-      image: '/images/video_frame_new_bathrooms.jpg',
-      imageWebp: '/images/video_frame_new_bathrooms.webp',
-      caption: 'Clean ventilated washrooms and campus structural repairs.',
+      title: 'The washrooms, before and after',
+      category: 'Repairs',
+      location: "Westhill · Kibera",
+      image: MEDIA.washroomCollage.src,
+      imageWebp: MEDIA.washroomCollage.webp,
+      alt: MEDIA.washroomCollage.alt,
+      caption: MEDIA.washroomCollage.caption,
     },
     {
       id: 4,
       elementId: 'ground-gallery-discipleship',
-      title: 'Christian Discipleship & Prayer',
-      category: 'Ministry & Faith',
-      location: 'Kenya',
-      image: '/images/field-outreach-14.jpg',
-      imageWebp: '/images/field-outreach-14.webp',
-      caption: 'Weekly fellowship, prayer, and youth encouragement in Kibera.',
+      title: 'Lessons in the church hall',
+      category: 'Faith',
+      location: "Kibera, Nairobi",
+      image: MEDIA.churchHallFront.src,
+      imageWebp: MEDIA.churchHallFront.webp,
+      alt: MEDIA.churchHallFront.alt,
+      caption: MEDIA.churchHallFront.caption,
     },
   ];
 
@@ -61,10 +66,10 @@ export const OnTheGroundGallery: React.FC<OnTheGroundGalleryProps> = ({
             Photographs
           </span>
           <h2 className="text-2xl sm:text-3xl font-bold text-[#201a18] tracking-tight mb-2">
-            What this looks like on the ground.
+            Photos
           </h2>
           <p className="text-xs sm:text-sm text-[#59524e] font-normal leading-relaxed">
-            Real photography from community visits, learning sessions, and outreach in Kenya.
+            From Westhill and a church class in Kibera.
           </p>
         </div>
 
@@ -85,7 +90,7 @@ export const OnTheGroundGallery: React.FC<OnTheGroundGalleryProps> = ({
                     <img
                       id={`${item.elementId}-img`}
                       src={item.image}
-                      alt={`${item.title} - ${item.location}`}
+                      alt={item.alt}
                       className="w-full h-full object-cover object-center"
                       loading="lazy"
                     />
@@ -112,7 +117,7 @@ export const OnTheGroundGallery: React.FC<OnTheGroundGalleryProps> = ({
               <div className="px-4 sm:px-5 pb-3.5 pt-2 border-t border-[#ebdcd0]/70 flex items-center justify-between text-[11px] text-[#717275]">
                 <span className="flex items-center gap-1 text-[#59524e]">
                   <Camera className="w-3.5 h-3.5 text-[#893d2d]" />
-                  <span>Field Photo</span>
+                  <span>Photo</span>
                 </span>
                 <span className="font-medium text-[#893d2d]">{item.location}</span>
               </div>
@@ -129,7 +134,7 @@ export const OnTheGroundGallery: React.FC<OnTheGroundGalleryProps> = ({
               className="inline-flex items-center gap-2 bg-[#893d2d] hover:bg-[#733123] text-white px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold shadow-xs hover:shadow-md transition-all cursor-pointer"
             >
               <Film className="w-4 h-4 text-[#e5b382]" />
-              <span>Explore Complete Kenya Media Gallery & Field Videos</span>
+              <span>See all photos and videos</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>

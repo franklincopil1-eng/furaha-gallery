@@ -5,7 +5,7 @@ import { FurahaLogo } from './FurahaLogo';
 interface NavbarProps {
   onOpenDonateModal: (cause?: string) => void;
   onNavigateToHome?: () => void;
-  onNavigateToWhoWeServe?: (communityId?: 'all' | 'west-hill' | 'amani' | 'cry-of-a-young-one') => void;
+  onNavigateToWhoWeServe?: (communityId?: 'all' | 'west-hill' | 'amani') => void;
   onNavigateToOurWork?: () => void;
   onNavigateToOurImpact?: () => void;
   onNavigateToGallery?: () => void;
@@ -38,23 +38,14 @@ export const Navbar: React.FC<NavbarProps> = ({
     {
       id: 'west-hill' as const,
       name: 'West Hill School',
-      location: 'Central Kenya',
-      description: 'Tuition aid, uniforms, and learning guidance led by Teacher Salim',
-      metric: '120+ Students',
+      location: 'Kibera, Nairobi',
+      description: 'School fees, books and lunches at Teacher Salim’s school',
     },
     {
       id: 'amani' as const,
       name: "Amani Children's Home",
-      location: 'Kiambu County',
-      description: 'Permanent sanctuary, daily meals, and family-style living care',
-      metric: '45+ Residents',
-    },
-    {
-      id: 'cry-of-a-young-one' as const,
-      name: 'Cry of a Young One',
-      location: 'Nairobi / Huruma',
-      description: 'Apartment living assistance keeping 6 orphaned siblings together',
-      metric: '6 Siblings',
+      location: 'Kisumu',
+      description: 'Schooling and meals for children at the home',
     },
   ];
 
@@ -117,7 +108,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   const handleSelectWhoWeServeSubItem = (
     e: React.MouseEvent,
-    id: 'all' | 'west-hill' | 'amani' | 'cry-of-a-young-one'
+    id: 'all' | 'west-hill' | 'amani'
   ) => {
     e.preventDefault();
     e.stopPropagation();
@@ -329,10 +320,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                             <div className="bg-white rounded-2xl border border-[#e5d8cc] shadow-[0_16px_40px_-8px_rgba(32,26,24,0.12)] p-2 backdrop-blur-md animate-in fade-in slide-in-from-top-1.5 duration-150">
                               <div className="px-3.5 pt-2 pb-2 border-b border-[#f3eae0] flex items-center justify-between">
                                 <span className="text-[10.5px] font-bold tracking-widest text-[#893d2d] uppercase">
-                                  Supported Initiatives
+                                  Where we work
                                 </span>
                                 <span className="text-[11px] text-[#7d7168] font-normal">
-                                  Kenya Field Partners
+                                  Kenya
                                 </span>
                               </div>
 
@@ -356,9 +347,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                                       </p>
                                     </div>
                                     <div className="shrink-0 flex items-center gap-1.5 pl-1.5">
-                                      <span className="text-[10px] font-semibold text-[#893d2d] bg-[#f5ede6] px-2 py-0.5 rounded-md whitespace-nowrap">
-                                        {item.metric}
-                                      </span>
                                       <ArrowRight className="w-3.5 h-3.5 text-[#cfc2b6] group-hover:text-[#893d2d] group-hover:translate-x-0.5 transition-all" />
                                     </div>
                                   </button>
@@ -374,7 +362,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                                   <div className="flex items-center gap-2">
                                     <MapPin className="w-3.5 h-3.5 text-[#893d2d]" />
                                     <span className="group-hover:text-[#893d2d] transition-colors">
-                                      All Partner Communities & Directory
+                                      All communities
                                     </span>
                                   </div>
                                   <ArrowRight className="w-3.5 h-3.5 text-[#cfc2b6] group-hover:text-[#893d2d] group-hover:translate-x-0.5 transition-all" />
@@ -522,7 +510,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         {mobileWhoWeServeExpanded && (
                           <div className="mt-1.5 mb-2 ml-2 pl-3 py-1 space-y-1 border-l-2 border-[#e6d9cd] animate-in fade-in slide-in-from-top-1 duration-150">
                             <div className="px-2 py-0.5 text-[10.5px] font-bold uppercase tracking-wider text-[#893d2d]">
-                              Supported Initiatives
+                              Where we work
                             </div>
                             {whoWeServeDropdownProjects.map((project) => (
                               <button
@@ -532,9 +520,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                                 className="w-full text-left px-2.5 py-2 rounded-lg hover:bg-neutral-100 flex items-center justify-between transition-colors cursor-pointer text-xs font-semibold text-[#201a18]"
                               >
                                 <span>{project.name}</span>
-                                <span className="text-[10px] text-[#7d7168] bg-[#f5ede6] px-1.5 py-0.5 rounded font-normal">
-                                  {project.metric}
-                                </span>
                               </button>
                             ))}
                             <button
@@ -543,7 +528,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                               className="w-full text-left px-2.5 py-2 rounded-lg hover:bg-neutral-100 flex items-center gap-2 transition-colors cursor-pointer text-xs font-semibold text-[#893d2d] pt-1.5 border-t border-[#f0e4d8]"
                             >
                               <MapPin className="w-3.5 h-3.5" />
-                              <span>All Partner Communities & Directory</span>
+                              <span>All communities</span>
                             </button>
                           </div>
                         )}

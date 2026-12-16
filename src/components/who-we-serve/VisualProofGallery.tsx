@@ -1,58 +1,28 @@
 import React, { useState } from 'react';
 import { MapPin } from 'lucide-react';
+import { MEDIA } from '../../data/media';
 
 export const VisualProofGallery: React.FC = () => {
   const [activeFilter, setActiveFilter] = useState<'all' | 'amani' | 'westhill'>('all');
 
+  const item = (id: number, key: keyof typeof MEDIA, category: 'westhill' | 'amani') => ({
+    id,
+    title: MEDIA[key].title,
+    caption: MEDIA[key].caption,
+    alt: MEDIA[key].alt,
+    category,
+    categoryLabel: category === 'westhill' ? 'Westhill' : "Amani Children's Home",
+    location: category === 'westhill' ? 'Kibera, Nairobi' : 'Amani',
+    image: MEDIA[key].src,
+  });
+
   const galleryItems = [
-    {
-      id: 1,
-      title: 'School Uniforms & Attendance',
-      category: 'westhill',
-      categoryLabel: 'West Hill',
-      location: 'Kenya',
-      image: '/images/uniform.jpeg',
-    },
-    {
-      id: 2,
-      title: 'Curriculum Textbooks & Learning Supplies',
-      category: 'amani',
-      categoryLabel: "Amani Children's Home",
-      location: 'Kenya',
-      image: '/images/field-campus-7.jpg',
-    },
-    {
-      id: 3,
-      title: 'Classroom Learning in Progress',
-      category: 'westhill',
-      categoryLabel: 'West Hill',
-      location: 'Kenya',
-      image: '/images/classimage-1.jpeg',
-    },
-    {
-      id: 4,
-      title: 'Student Mentorship & Care',
-      category: 'amani',
-      categoryLabel: "Amani Children's Home",
-      location: 'Kenya',
-      image: '/images/field-community-5.jpg',
-    },
-    {
-      id: 5,
-      title: 'Student Dignity & Academic Attire',
-      category: 'westhill',
-      categoryLabel: 'West Hill',
-      location: 'Kenya',
-      image: '/images/field-classroom-4.jpg',
-    },
-    {
-      id: 6,
-      title: 'Daily Wholesome Meals',
-      category: 'amani',
-      categoryLabel: "Amani Children's Home",
-      location: 'Kenya',
-      image: '/images/Nutrition.png',
-    },
+    item(1, 'visitHandsUp', 'westhill'),
+    item(2, 'amaniTwoBoys', 'amani'),
+    item(3, 'classExerciseBooks', 'westhill'),
+    item(4, 'amaniToddlerWave', 'amani'),
+    item(5, 'newBackpacks', 'westhill'),
+    item(6, 'amaniPoultry', 'amani'),
   ];
 
   const filteredItems = activeFilter === 'all'
@@ -69,10 +39,10 @@ export const VisualProofGallery: React.FC = () => {
             Photographs
           </span>
           <h2 className="text-2xl sm:text-3xl font-bold text-[#201a18] tracking-tight mb-2">
-            Daily life in the partner communities
+            Photos from Westhill and Amani
           </h2>
           <p className="text-xs sm:text-sm text-[#59524e] font-normal leading-relaxed">
-            Classroom learning, food distribution, and community visits in Kenya.
+            From our visits to Westhill and Amani Children&apos;s Home.
           </p>
 
           {/* Filter Pills */}
@@ -108,7 +78,7 @@ export const VisualProofGallery: React.FC = () => {
                   : 'bg-[#faf8f5] text-[#59524e] hover:bg-[#ebdcd0]'
               }`}
             >
-              West Hill
+              Westhill
             </button>
           </div>
         </div>
@@ -137,7 +107,7 @@ export const VisualProofGallery: React.FC = () => {
                           <img
                             id={`proof-img-${item.id}`}
                             src={item.image}
-                            alt={item.title}
+                            alt={item.alt}
                             className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700 ease-out"
                             loading="lazy"
                             decoding="async"
@@ -159,13 +129,13 @@ export const VisualProofGallery: React.FC = () => {
                     {/* Right Column: Community & Care Narrative */}
                     <div className="flex-1 flex flex-col justify-center text-center md:text-left">
                       <span className="text-[#893d2d] text-xs font-bold uppercase tracking-wider block mb-1.5">
-                        Kenya · Community Care &amp; Mentorship
+                        Amani Children&apos;s Home
                       </span>
                       <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-[#201a18] tracking-tight mb-2.5">
                         {item.title}
                       </h3>
                       <p className="text-sm sm:text-base text-[#59524e] font-medium leading-relaxed max-w-xl">
-                        Dedicated on-ground teams and local partners in Kenya ensure that every student&apos;s educational needs, hot daily meals, and personal mentorship are met with accountability and love.
+                        Amani is a home for orphaned and vulnerable children. Furaha helps with their schooling and daily meals. {item.caption}
                       </p>
                     </div>
                   </div>
@@ -188,7 +158,7 @@ export const VisualProofGallery: React.FC = () => {
                     <img
                       id={`proof-img-${item.id}`}
                       src={item.image}
-                      alt={item.title}
+                      alt={item.alt}
                       className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                       loading="lazy"
                       decoding="async"
@@ -215,7 +185,7 @@ export const VisualProofGallery: React.FC = () => {
 
         {/* Media Note */}
         <p className="mt-6 text-center text-[11px] text-[#717275]">
-          Photographs from Furaha visits and community programs in Kenya.
+          Every photo is shown under the place it was taken.
         </p>
 
       </div>

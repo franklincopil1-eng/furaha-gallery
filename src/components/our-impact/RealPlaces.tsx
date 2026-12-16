@@ -1,4 +1,5 @@
 import React from 'react';
+import { MEDIA } from '../../data/media';
 import { MapPin, ArrowRight, Home, School, HeartHandshake } from 'lucide-react';
 
 interface RealPlacesProps {
@@ -11,19 +12,21 @@ export const RealPlaces: React.FC<RealPlacesProps> = ({
   const verifiedLocations = [
     {
       id: 'amani',
+      place: 'Amani',
       name: "Amani Children's Home",
-      role: 'Residential care, education support, and daily meals for children.',
-      image: '/images/field-campus-7.jpg',
-      imageAlt: "Amani Children's Home residential compound and learning grounds in Kenya",
+      role: 'A home in Kisumu. We help pay for schooling and meals.',
+      image: MEDIA.amaniCow.src,
+      imageAlt: MEDIA.amaniCow.alt,
       icon: Home,
       tag: 'Residential Partner',
     },
     {
       id: 'westhill',
-      name: 'West Hill',
-      role: 'Community learning support, study resources, and nutritional assistance.',
-      image: '/images/Purity.jpg',
-      imageAlt: 'West Hill community center in Kenya',
+      place: 'Kibera, Nairobi',
+      name: 'Westhill, Kibera',
+      role: 'A community school in Kibera. We help with fees, books, lunches and repairs.',
+      image: MEDIA.yardOverhead.src,
+      imageAlt: MEDIA.yardOverhead.alt,
       icon: School,
       tag: 'Learning Community',
     },
@@ -37,14 +40,11 @@ export const RealPlaces: React.FC<RealPlacesProps> = ({
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-14">
           <div className="max-w-2xl">
             <span className="text-[#893d2d] text-xs font-bold uppercase tracking-wider block mb-2">
-              Geographic Presence
+              Places
             </span>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#201a18] tracking-tight mb-2">
-              The work has a place.
+              The places we work
             </h2>
-            <p className="text-sm sm:text-base text-[#59524e] font-normal leading-relaxed">
-              These are not abstract ideas. Furaha is grounded in specific, real communities across Kenya.
-            </p>
           </div>
 
           <button
@@ -83,7 +83,7 @@ export const RealPlaces: React.FC<RealPlacesProps> = ({
                     </picture>
                     <div className="absolute top-3 left-3 bg-black/60 text-white text-[11px] font-medium px-2.5 py-1 rounded-full flex items-center gap-1">
                       <MapPin className="w-3 h-3 text-[#f7e4b7]" />
-                      <span>Kenya</span>
+                      <span>{loc.place}</span>
                     </div>
                     <div className="absolute top-3 right-3 bg-white/90 text-[#893d2d] text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">
                       {loc.tag}

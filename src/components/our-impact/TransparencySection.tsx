@@ -5,22 +5,22 @@ export const TransparencySection: React.FC = () => {
   const categories = [
     {
       title: 'Education',
-      description: 'School-related support, tuition backing, textbooks, and learning supplies.',
+      description: 'School fees, textbooks and stationery.',
       icon: BookOpen,
     },
     {
       title: 'Nutrition',
-      description: 'Staple grain supplies, fresh food stores, and nutritional meal support.',
+      description: 'School lunches, and maize, beans and oil for the home.',
       icon: Utensils,
     },
     {
       title: 'Essentials',
-      description: 'Clothing, footwear, hygiene supplies, and basic practical daily needs.',
+      description: 'Uniforms, shoes and basics like soap.',
       icon: Shirt,
     },
     {
       title: 'Care & Mentorship',
-      description: 'Christian discipleship, wellbeing guidance, and community mentorship.',
+      description: 'Bible lessons, prayer and regular visits.',
       icon: HeartHandshake,
     },
   ];
@@ -32,13 +32,13 @@ export const TransparencySection: React.FC = () => {
         {/* Section Header */}
         <div className="max-w-3xl mb-10 sm:mb-14">
           <span className="text-[#893d2d] text-xs font-bold uppercase tracking-wider block mb-2">
-            Resource Allocation
+            Spending
           </span>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#201a18] tracking-tight mb-3">
-            What your support helps make possible
+            Where the money goes
           </h2>
           <p className="text-sm sm:text-base text-[#59524e] font-normal leading-relaxed">
-            Resources are stewarded directly to meet the practical, ongoing needs of children and partners.
+            Gifts go to four kinds of cost.
           </p>
         </div>
 
@@ -73,7 +73,7 @@ export const TransparencySection: React.FC = () => {
             <ShieldCheck className="w-4 h-4" />
           </div>
           <p className="text-xs sm:text-sm text-[#59524e] leading-relaxed font-normal">
-            <strong className="text-[#201a18] font-semibold">Grounded in actual needs:</strong> Every child's circumstances are different. Support is directed according to verified needs and the priorities of the work in Kenya.
+            <strong className="text-[#201a18] font-semibold">Each child is different.</strong> We spend where the teachers and carers tell us the need is greatest.
           </p>
         </div>
 

@@ -116,7 +116,7 @@ export const GalleryHero: React.FC<GalleryHeroProps> = ({
 
           {/* Archival Metadata Chip */}
           <div className="inline-flex items-center justify-center gap-2.5 px-4 py-1.5 rounded-full bg-black/40 border border-white/10 backdrop-blur-sm text-white/75 text-[15px] font-light shadow-inner">
-            <span className="font-semibold text-[#e5b382]">{GALLERY_ITEMS.length} Photographs</span>
+            <span className="font-semibold text-[#e5b382]">{GALLERY_ITEMS.filter((i) => i.type === 'photo').length} Photographs</span>
             <span className="text-white/30">·</span>
             <span>Documented in Kenya</span>
           </div>

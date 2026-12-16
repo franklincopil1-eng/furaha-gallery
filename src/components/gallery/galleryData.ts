@@ -1,10 +1,18 @@
+/**
+ * Gallery data, built from the verified media catalog in `src/data/media.ts`.
+ * Every photo here was checked by eye against its caption and place.
+ * To add a photo: add it to MEDIA first, then list its key in GALLERY_ORDER.
+ */
+import { MEDIA, MediaItem, MediaKey, WASHROOM_FILM, VIDEOS, PRIVATE_REVIEW_VIDEOS, VideoItem } from '../../data/media';
+
 export type GalleryCategory =
-  | 'faith-discipleship'
-  | 'books-study'
-  | 'classroom-desks'
-  | 'school-uniforms'
-  | 'nutrition-community'
-  | 'sanitation-repairs';
+  | 'classrooms'
+  | 'books-uniforms'
+  | 'meals-kitchen'
+  | 'washrooms-repairs'
+  | 'faith'
+  | 'childrens-home'
+  | 'places-visits';
 
 export interface GalleryCategoryMeta {
   id: GalleryCategory;
@@ -13,36 +21,13 @@ export interface GalleryCategoryMeta {
 }
 
 export const GALLERY_CATEGORIES: GalleryCategoryMeta[] = [
-  {
-    id: 'faith-discipleship',
-    label: 'Faith & Discipleship',
-    description: 'Fellowship, Sunday school, prayer, and discipleship gatherings.',
-  },
-  {
-    id: 'books-study',
-    label: 'Books & Learning',
-    description: 'Course textbooks, notebooks, literacy materials, and study supplies.',
-  },
-  {
-    id: 'classroom-desks',
-    label: 'Classrooms & Campus',
-    description: 'Classrooms, study desks, school grounds, and learning spaces.',
-  },
-  {
-    id: 'school-uniforms',
-    label: 'Uniforms & Students',
-    description: 'School uniforms, sweaters, footwear, and student campus life.',
-  },
-  {
-    id: 'nutrition-community',
-    label: 'Nutrition & Community Relief',
-    description: 'School meals, staple grain distributions, and food pantry support.',
-  },
-  {
-    id: 'sanitation-repairs',
-    label: 'Sanitation & Facility Repairs',
-    description: 'Ventilated washrooms, plumbing, and structural facility repairs.',
-  },
+  { id: 'classrooms', label: 'Classrooms', description: 'Lessons at Westhill, and the rooms they happen in.' },
+  { id: 'books-uniforms', label: 'Books & Uniforms', description: 'New books, bags and uniforms, and the girls we follow into secondary school.' },
+  { id: 'meals-kitchen', label: 'Meals & Kitchen', description: 'Lunchtime at Westhill, and the kitchen it is cooked in.' },
+  { id: 'washrooms-repairs', label: 'Washrooms & Repairs', description: 'The new washrooms, a new window, and the plans for a new building.' },
+  { id: 'faith', label: 'Faith', description: 'Prayer, Bible lessons, and classes in the church hall.' },
+  { id: 'childrens-home', label: "Children's Home", description: "Daily life at Amani Children's Home." },
+  { id: 'places-visits', label: 'Places & Visits', description: 'The lanes of Kibera and the people who come to visit.' },
 ];
 
 export type GalleryLayout = 'standard' | 'wide' | 'portrait';
@@ -61,578 +46,107 @@ export interface GalleryItem {
   objectPosition?: string;
   layout?: GalleryLayout;
   isFeatured?: boolean;
+  alt?: string;
+  date?: string;
 }
 
-export const GALLERY_ITEMS: GalleryItem[] = [
-  {
-    id: 'video-community-washroom-renovation',
-    type: 'video',
-    title: 'Community Washroom Renovation & Transformation',
-    subtitle: 'Replacing deteriorated pit latrines with clean, ventilated ceramic-tiled washrooms.',
-    category: 'sanitation-repairs',
-    categoryLabel: 'Sanitation & Facility Repairs',
-    src: '/videos/community-washroom-transformation.mp4',
-    poster: '/images/video_frame_new_bathrooms.jpg',
-    location: 'Kenya',
-    duration: '0:27',
-    objectPosition: 'object-center',
-    layout: 'wide',
-    isFeatured: false,
-  },
-  {
-    id: 'photo-discipleship-church',
-    type: 'photo',
-    title: 'Learning & Discipleship in Kibera',
-    subtitle: 'Weekend fellowship, mentorship, and study sessions at our partner church.',
-    category: 'classroom-desks',
-    categoryLabel: 'Classrooms & Campus',
-    src: '/images/discipleship-kibera-church.jpg',
-    location: 'Kibera, Nairobi, Kenya',
-    objectPosition: 'object-center',
-    layout: 'wide',
-    isFeatured: true,
-  },
-  {
-    id: 'photo-field-outreach-13',
-    type: 'photo',
-    title: 'Classroom Facilities Review',
-    subtitle: 'Assessing student desks, lighting, and classroom learning environments.',
-    category: 'classroom-desks',
-    categoryLabel: 'Classrooms & Campus',
-    src: '/images/field-outreach-13.jpg',
-    location: 'Kenya',
-    objectPosition: 'object-center',
-    layout: 'wide',
-    isFeatured: false,
-  },
-  {
-    id: 'photo-field-outreach-14',
-    type: 'photo',
-    title: 'Fellowship at Kibera Church',
-    subtitle: 'Community prayer, encouragement, and youth fellowship in Kibera.',
-    category: 'faith-discipleship',
-    categoryLabel: 'Faith & Discipleship',
-    src: '/images/field-outreach-14.jpg',
-    location: 'Kibera, Nairobi, Kenya',
-    objectPosition: 'object-center',
-    layout: 'wide',
-    isFeatured: true,
-  },
-  {
-    id: 'photo-field-outreach-18',
-    type: 'photo',
-    title: 'Morning Classes & Study',
-    subtitle: 'Academic support and literacy instruction at partner primary schools.',
-    category: 'classroom-desks',
-    categoryLabel: 'Classrooms & Campus',
-    src: '/images/field-outreach-18.jpg',
-    location: 'Kenya',
-    objectPosition: 'object-top',
-    layout: 'standard',
-    isFeatured: false,
-  },
-  {
-    id: 'photo-community-fellowship',
-    type: 'photo',
-    title: 'Students & Mentors in Kibera',
-    subtitle: 'Building personal relationships, hope, and community beyond the classroom.',
-    category: 'school-uniforms',
-    categoryLabel: 'Uniforms & Students',
-    src: '/images/DSCF0856.jpg',
-    location: 'Kibera, Nairobi, Kenya',
-    objectPosition: 'object-center',
-    layout: 'wide',
-    isFeatured: true,
-  },
-  {
-    id: 'photo-students-holding-books',
-    type: 'photo',
-    title: 'New Curriculum Textbooks',
-    subtitle: 'Course textbooks and study guides provided for the academic term.',
-    category: 'books-study',
-    categoryLabel: 'Books & Learning',
-    src: '/images/education-books-students.jpg',
-    location: 'Kenya',
-    objectPosition: 'object-center',
-    layout: 'wide',
-    isFeatured: true,
-  },
-  {
-    id: 'photo-study-books-desks',
-    type: 'photo',
-    title: 'Daily Lunch Preparation',
-    subtitle: 'Fueling students with dependable, warm midday nutrition.',
-    category: 'nutrition-community',
-    categoryLabel: 'Nutrition & Community Relief',
-    src: '/images/DSCF0024.jpg',
-    location: 'Kenya',
-    objectPosition: 'object-center',
-    layout: 'wide',
-    isFeatured: false,
-  },
-  {
-    id: 'photo-field-learning-1',
-    type: 'photo',
-    title: 'Facility Reinforcements',
-    subtitle: 'Protective window grilles and door reinforcements for student safety.',
-    category: 'sanitation-repairs',
-    categoryLabel: 'Sanitation & Facility Repairs',
-    src: '/images/field-learning-1.jpg',
-    location: 'Kenya',
-    objectPosition: 'object-center',
-    layout: 'portrait',
-    isFeatured: false,
-  },
-  {
-    id: 'photo-learning-supplies-delivery',
-    type: 'photo',
-    title: 'Back-to-School Readiness',
-    subtitle: 'Matching school wear and backpacks so students attend with dignity.',
-    category: 'school-uniforms',
-    categoryLabel: 'Uniforms & Students',
-    src: '/images/volunteer-helping-with-donation-box1.jpeg',
-    location: 'Kenya',
-    objectPosition: 'object-center',
-    layout: 'wide',
-    isFeatured: false,
-  },
-  {
-    id: 'photo-amani-classroom-desks',
-    type: 'photo',
-    title: 'Community Walkway',
-    subtitle: 'Grassroots outreach through informal settlements to check on family welfare.',
-    category: 'sanitation-repairs',
-    categoryLabel: 'Sanitation & Facility Repairs',
-    src: '/images/DSCF0007.jpg',
-    location: 'Kibera, Nairobi, Kenya',
-    objectPosition: 'object-center',
-    layout: 'wide',
-    isFeatured: false,
-  },
-  {
-    id: 'photo-purity-teacher',
-    type: 'photo',
-    title: 'School Uniform Fittings',
-    subtitle: 'Tailored school wear prepared for children entering the new term.',
-    category: 'school-uniforms',
-    categoryLabel: 'Uniforms & Students',
-    src: '/images/Purity.jpg',
-    location: 'Kenya',
-    objectPosition: 'object-top',
-    layout: 'standard',
-    isFeatured: false,
-  },
-  {
-    id: 'photo-field-classroom-4',
-    type: 'photo',
-    title: 'Campus Life & Belonging',
-    subtitle: 'Fostering academic confidence through neat, dignified school sweaters.',
-    category: 'school-uniforms',
-    categoryLabel: 'Uniforms & Students',
-    src: '/images/field-classroom-4.jpg',
-    location: 'Kenya',
-    objectPosition: 'object-top',
-    layout: 'standard',
-    isFeatured: false,
-  },
-  {
-    id: 'photo-field-campus-7',
-    type: 'photo',
-    title: 'Courtyard Study Time',
-    subtitle: 'Dedicated primary students reading and reviewing course materials.',
-    category: 'books-study',
-    categoryLabel: 'Books & Learning',
-    src: '/images/field-campus-7.jpg',
-    location: 'Kenya',
-    objectPosition: 'object-center',
-    layout: 'wide',
-    isFeatured: false,
-  },
-  {
-    id: 'photo-westhill-uniforms',
-    type: 'photo',
-    title: 'Classroom Learning in Progress',
-    subtitle: 'Interactive reading and foundational lessons guided by dedicated educators.',
-    category: 'classroom-desks',
-    categoryLabel: 'Classrooms & Campus',
-    src: '/images/classimage-1.jpeg',
-    location: 'Kenya',
-    objectPosition: 'object-center',
-    layout: 'wide',
-    isFeatured: false,
-  },
-  {
-    id: 'photo-uniform-wardrobe',
-    type: 'photo',
-    title: 'Morning School Assembly',
-    subtitle: 'Equipping young boys and girls for school attendance with pride.',
-    category: 'school-uniforms',
-    categoryLabel: 'Uniforms & Students',
-    src: '/images/uniform.jpeg',
-    location: 'Kenya',
-    objectPosition: 'object-center',
-    layout: 'wide',
-    isFeatured: false,
-  },
-  {
-    id: 'photo-field-students-10',
-    type: 'photo',
-    title: 'Family & Partner Outreach',
-    subtitle: 'Collaborating directly with families on child welfare and school retention.',
-    category: 'faith-discipleship',
-    categoryLabel: 'Faith & Discipleship',
-    src: '/images/field-students-10.jpg',
-    location: 'Kenya',
-    objectPosition: 'object-center',
-    layout: 'wide',
-    isFeatured: false,
-  },
-  {
-    id: 'photo-field-portrait-12',
-    type: 'photo',
-    title: 'Practical Agriculture Textbook',
-    subtitle: 'Hands-on curriculum materials empowering learners with practical life skills.',
-    category: 'books-study',
-    categoryLabel: 'Books & Learning',
-    src: '/images/field-portrait-12.jpg',
-    location: 'Kenya',
-    objectPosition: 'object-center',
-    layout: 'portrait',
-    isFeatured: false,
-  },
-  {
-    id: 'photo-field-activity-3',
-    type: 'photo',
-    title: 'Community Kitchen Repair',
-    subtitle: 'Rebuilding kitchen structures to ensure clean and safe food preparation.',
-    category: 'sanitation-repairs',
-    categoryLabel: 'Sanitation & Facility Repairs',
-    src: '/images/field-activity-3.jpg',
-    location: 'Kenya',
-    objectPosition: 'object-center',
-    layout: 'wide',
-    isFeatured: false,
-  },
-  {
-    id: 'photo-maggie-founder',
-    type: 'photo',
-    title: 'Maggie · Furaha Ministries',
-    subtitle: 'Supporting vulnerable children and youth in Kenya through holistic care and education.',
-    category: 'faith-discipleship',
-    categoryLabel: 'Faith & Discipleship',
-    src: '/images/maggienew2.jpg',
-    location: 'Kenya',
-    objectPosition: 'object-center',
-    layout: 'portrait',
-    isFeatured: false,
-  },
-  {
-    id: 'photo-nutrition-food-support',
-    type: 'photo',
-    title: 'Daily School Lunch',
-    subtitle: 'Warm, nutritious meals so children can concentrate and learn.',
-    category: 'nutrition-community',
-    categoryLabel: 'Nutrition & Community Relief',
-    src: '/images/Nutrition.png',
-    location: 'Kenya',
-    objectPosition: 'object-center',
-    layout: 'wide',
-    isFeatured: true,
-  },
-  {
-    id: 'photo-field-community-5',
-    type: 'photo',
-    title: 'School Uniform Distribution',
-    subtitle: 'Providing boys and girls with tailored uniforms before the school term.',
-    category: 'school-uniforms',
-    categoryLabel: 'Uniforms & Students',
-    src: '/images/field-community-5.jpg',
-    location: 'Kenya',
-    objectPosition: 'object-center',
-    layout: 'wide',
-    isFeatured: false,
-  },
-  {
-    id: 'photo-field-outreach-15',
-    type: 'photo',
-    title: 'Reviewing Classroom Facilities',
-    subtitle: 'Assessing wooden desks, flooring, and classroom conditions for repairs.',
-    category: 'classroom-desks',
-    categoryLabel: 'Classrooms & Campus',
-    src: '/images/field-outreach-15.jpg',
-    location: 'Kenya',
-    objectPosition: 'object-center',
-    layout: 'wide',
-    isFeatured: false,
-  },
-  {
-    id: 'photo-foodbank-volunteers',
-    type: 'photo',
-    title: 'Term Supply Packages',
-    subtitle: 'Exercise books, shoes, and school uniforms organized for term distribution.',
-    category: 'school-uniforms',
-    categoryLabel: 'Uniforms & Students',
-    src: '/images/group-people-volunteering-foodbank-poor-people.jpg',
-    location: 'Kenya',
-    objectPosition: 'object-center',
-    layout: 'portrait',
-    isFeatured: false,
-  },
-  {
-    id: 'photo-clothes-supplies-sorting',
-    type: 'photo',
-    title: 'Textbook Delivery',
-    subtitle: 'Delivering required curriculum books directly to partner schools.',
-    category: 'books-study',
-    categoryLabel: 'Books & Learning',
-    src: '/images/volunteer-selecting-organizing-clothes-donations-charity.jpg',
-    location: 'Kenya',
-    objectPosition: 'object-center',
-    layout: 'wide',
-    isFeatured: false,
-  },
-  {
-    id: 'photo-new-washrooms-completed',
-    type: 'photo',
-    title: 'Completed Sanitation Block',
-    subtitle: 'Modern ventilated washroom facility replacing hazardous pit latrines.',
-    category: 'sanitation-repairs',
-    categoryLabel: 'Sanitation & Facility Repairs',
-    src: '/images/video_frame_new_bathrooms.jpg',
-    location: 'Kenya',
-    objectPosition: 'object-center',
-    layout: 'wide',
-    isFeatured: false,
-  },
-  {
-    id: 'photo-sanitation-construction',
-    type: 'photo',
-    title: 'Facility Construction',
-    subtitle: 'Local builders constructing safe, dignified school washrooms.',
-    category: 'sanitation-repairs',
-    categoryLabel: 'Sanitation & Facility Repairs',
-    src: '/images/video_frame_construction.jpg',
-    location: 'Kenya',
-    objectPosition: 'object-center',
-    layout: 'standard',
-    isFeatured: false,
-  },
-  {
-    id: 'photo-settlement-walkway-path',
-    type: 'photo',
-    title: 'Community Pathways in Kibera',
-    subtitle: 'Connecting informal settlements where Furaha provides grassroots support.',
-    category: 'sanitation-repairs',
-    categoryLabel: 'Sanitation & Facility Repairs',
-    src: '/images/DSCF0009.jpg',
-    location: 'Kibera, Nairobi, Kenya',
-    objectPosition: 'object-center',
-    layout: 'wide',
-    isFeatured: false,
-  },
-  {
-    id: 'photo-education-foundations',
-    type: 'photo',
-    title: 'Foundations of Learning',
-    subtitle: 'Core learning supplies breaking generational cycles of poverty.',
-    category: 'books-study',
-    categoryLabel: 'Books & Learning',
-    src: '/images/Education.jpg',
-    location: 'Kenya',
-    objectPosition: 'object-center',
-    layout: 'wide',
-    isFeatured: false,
-  },
-  {
-    id: 'photo-field-campus-courtyard',
-    type: 'photo',
-    title: 'Campus Assembly & Fellowship',
-    subtitle: 'Outdoor fellowship and study spaces between morning class sessions.',
-    category: 'classroom-desks',
-    categoryLabel: 'Classrooms & Campus',
-    src: '/images/field-campus-8.jpg',
-    location: 'Kenya',
-    objectPosition: 'object-center',
-    layout: 'wide',
-    isFeatured: false,
-  },
-  {
-    id: 'photo-students-displaying-textbooks',
-    type: 'photo',
-    title: 'Access to Course Books',
-    subtitle: 'Celebrating access to curriculum books that open doors to future opportunity.',
-    category: 'books-study',
-    categoryLabel: 'Books & Learning',
-    src: '/images/field-campus-9.jpg',
-    location: 'Kenya',
-    objectPosition: 'object-center',
-    layout: 'wide',
-    isFeatured: true,
-  },
-  {
-    id: 'photo-field-community-relief',
-    type: 'photo',
-    title: 'Community Care & Relief',
-    subtitle: 'Partnering with caregivers to address emergency nutritional and schooling needs.',
-    category: 'nutrition-community',
-    categoryLabel: 'Nutrition & Community Relief',
-    src: '/images/field-community-6.jpg',
-    location: 'Kenya',
-    objectPosition: 'object-center',
-    layout: 'wide',
-    isFeatured: false,
-  },
-  {
-    id: 'photo-field-learning-chalkboard',
-    type: 'photo',
-    title: 'Dedicated Classroom Teaching',
-    subtitle: 'Individualized academic attention and chalkboard lessons for primary pupils.',
-    category: 'classroom-desks',
-    categoryLabel: 'Classrooms & Campus',
-    src: '/images/field-learning-2.jpg',
-    location: 'Kenya',
-    objectPosition: 'object-center',
-    layout: 'standard',
-    isFeatured: false,
-  },
-  {
-    id: 'photo-field-outreach-youth',
-    type: 'photo',
-    title: 'Youth Mentorship & Guidance',
-    subtitle: 'One-on-one mentorship guiding youth with spiritual and academic encouragement.',
-    category: 'faith-discipleship',
-    categoryLabel: 'Faith & Discipleship',
-    src: '/images/field-outreach-16.jpg',
-    location: 'Kenya',
-    objectPosition: 'object-center',
-    layout: 'wide',
-    isFeatured: false,
-  },
-  {
-    id: 'photo-field-outreach-leadership',
-    type: 'photo',
-    title: 'Local Pastor & Elder Fellowship',
-    subtitle: 'Faith-rooted community collaboration and prayer for vulnerable children.',
-    category: 'faith-discipleship',
-    categoryLabel: 'Faith & Discipleship',
-    src: '/images/field-outreach-17.jpg',
-    location: 'Kenya',
-    objectPosition: 'object-center',
-    layout: 'wide',
-    isFeatured: false,
-  },
-  {
-    id: 'photo-field-students-dignity',
-    type: 'photo',
-    title: 'Student Dignity in Uniform',
-    subtitle: 'Fostering confidence and equality through clean, quality school attire.',
-    category: 'school-uniforms',
-    categoryLabel: 'Uniforms & Students',
-    src: '/images/field-students-11.jpg',
-    location: 'Kenya',
-    objectPosition: 'object-center',
-    layout: 'wide',
-    isFeatured: false,
-  },
-  {
-    id: 'photo-washroom-carpentry-framing',
-    type: 'photo',
-    title: 'Washroom Carpentry Upgrades',
-    subtitle: 'Durable timber doors and framing built by local Kenyan artisans.',
-    category: 'sanitation-repairs',
-    categoryLabel: 'Sanitation & Facility Repairs',
-    src: '/images/video_frame_carpentry.jpg',
-    location: 'Kenya',
-    objectPosition: 'object-center',
-    layout: 'wide',
-    isFeatured: false,
-  },
-  {
-    id: 'photo-sanitation-timber-materials',
-    type: 'photo',
-    title: 'Quality Building Supplies',
-    subtitle: 'Stewardship of quality materials for long-lasting campus improvements.',
-    category: 'sanitation-repairs',
-    categoryLabel: 'Sanitation & Facility Repairs',
-    src: '/images/video_frame_materials.jpg',
-    location: 'Kenya',
-    objectPosition: 'object-center',
-    layout: 'wide',
-    isFeatured: false,
-  },
-  {
-    id: 'photo-deteriorated-latrines-before',
-    type: 'photo',
-    title: 'Sanitation Before Intervention',
-    subtitle: 'Documenting the hazardous conditions before Furaha rebuilt the washrooms.',
-    category: 'sanitation-repairs',
-    categoryLabel: 'Sanitation & Facility Repairs',
-    src: '/images/video_frame_need.jpg',
-    location: 'Kenya',
-    objectPosition: 'object-center',
-    layout: 'wide',
-    isFeatured: false,
-  },
-  {
-    id: 'photo-old-bathrooms-structure',
-    type: 'photo',
-    title: 'Original Facility Structure',
-    subtitle: 'Urgent health and safety risks addressed through donor support.',
-    category: 'sanitation-repairs',
-    categoryLabel: 'Sanitation & Facility Repairs',
-    src: '/images/video_frame_old_bathrooms.jpg',
-    location: 'Kenya',
-    objectPosition: 'object-center',
-    layout: 'wide',
-    isFeatured: false,
-  },
-  {
-    id: 'photo-school-facility-transformation',
-    type: 'photo',
-    title: 'Campus Facility Transformation',
-    subtitle: 'Holistic before-and-after improvements across partner learning environments.',
-    category: 'classroom-desks',
-    categoryLabel: 'Classrooms & Campus',
-    src: '/images/video_master_poster.jpg',
-    location: 'Kenya',
-    objectPosition: 'object-center',
-    layout: 'wide',
-    isFeatured: false,
-  },
-  {
-    id: 'photo-field-dispatch-evening',
-    type: 'photo',
-    title: 'Field Update: Student Life',
-    subtitle: 'Direct photo updates from on-ground coordinators in Kenya.',
-    category: 'school-uniforms',
-    categoryLabel: 'Uniforms & Students',
-    src: '/images/WhatsApp Image 2026-09-03 at 10.53.23 PM3.jpeg',
-    location: 'Kenya',
-    objectPosition: 'object-center',
-    layout: 'wide',
-    isFeatured: false,
-  },
-  {
-    id: 'photo-field-dispatch-community',
-    type: 'photo',
-    title: 'Field Update: Community Care',
-    subtitle: 'Grassroots partnership and elder collaboration in Kenya.',
-    category: 'faith-discipleship',
-    categoryLabel: 'Faith & Discipleship',
-    src: '/images/WhatsApp Image 2026-09-03 at 11.10.21 PM.jpeg',
-    location: 'Kenya',
-    objectPosition: 'object-center',
-    layout: 'wide',
-    isFeatured: false,
-  },
+const labelFor = (c: GalleryCategory) => GALLERY_CATEGORIES.find((x) => x.id === c)?.label ?? '';
+
+const fromMedia = (item: MediaItem, extra: Partial<GalleryItem> = {}): GalleryItem => ({
+  id: item.id,
+  type: 'photo',
+  title: item.title,
+  subtitle: item.caption,
+  category: item.category,
+  categoryLabel: labelFor(item.category),
+  src: item.src,
+  location: item.placeLabel,
+  alt: item.alt,
+  date: item.date,
+  layout: item.orientation === 'portrait' ? 'portrait' : 'standard',
+  ...extra,
+});
+
+const FILM_ITEM: GalleryItem = {
+  id: 'video-westhill-washrooms',
+  type: 'video',
+  title: WASHROOM_FILM.title,
+  subtitle:
+    'Paid for by Furaha supporters and built by local workers.',
+  category: 'washrooms-repairs',
+  categoryLabel: labelFor('washrooms-repairs'),
+  src: WASHROOM_FILM.src,
+  poster: WASHROOM_FILM.poster,
+  location: WASHROOM_FILM.place,
+  duration: WASHROOM_FILM.duration,
+  layout: 'wide',
+};
+
+/** Order of the main grid. Featured items appear first in the collage. */
+const FEATURED: MediaKey[] = ['yardOverhead', 'purityGladys', 'washroomCollage', 'salimFullClass', 'amaniChildrenCow'];
+
+const fromVideo = (v: VideoItem): GalleryItem => ({
+  id: `video-${v.id}`,
+  type: 'video',
+  title: v.title,
+  subtitle: v.caption,
+  category: v.category,
+  categoryLabel: labelFor(v.category),
+  src: v.src,
+  poster: v.poster,
+  location: v.placeLabel,
+  duration: v.duration,
+  date: v.date,
+  layout: 'standard',
+});
+
+/** Private review clips appear only in `npm run dev`, never in a production build. */
+const VIDEO_ITEMS: GalleryItem[] = [
+  ...VIDEOS.map(fromVideo),
+  ...(import.meta.env.DEV ? PRIVATE_REVIEW_VIDEOS.map(fromVideo) : []),
 ];
 
-export const FEATURED_GALLERY_ITEMS: GalleryItem[] = GALLERY_ITEMS.filter((item) => item.isFeatured);
+const GALLERY_ORDER: MediaKey[] = [
+  // Classrooms
+  'salimFullClass', 'salimHandsUp', 'youngClassDesks', 'classFullRoom', 'classExerciseBooks',
+  'classBoard', 'boardUpperClass', 'visitUpperClass', 'visitHandsUp', 'standingClass', 'classAtDesks', 'pupilsCrowd',
+  'youngClassWide', 'classStandingChairs', 'classroomEmpty', 'classroomEmpty2', 'chartsScience', 'chartsShapes',
+  // Books & uniforms
+  'workbooks', 'colourfulTextbooks', 'agricultureBook', 'salimNewTextbooks', 'newBackpacks',
+  'purityGladys', 'purity', 'gladys', 'twoGirlsNavy', 'girlsVisit',
+  'suppliesTable', 'handoverEvent', 'newUniformsGarden', 'newUniformsTeacher', 'kiberaLibraryBooks',
+  // Meals & kitchen
+  'lunchLane', 'lunchClassroom', 'lunchPlates', 'oldStove', 'stoveChimney', 'kitchenBeforeAfter',
+  // Washrooms & repairs
+  'washroomCollage', 'washroomFilmPoster', 'windowBeforeAfter', 'steelDoors', 'emptyBrokenClassroom', 'emptyClassroomB',
+  'newBuildingRender', 'planFrontCorner', 'planBalconies', 'planEndWall', 'planRear', 'planGable', 'planCorridor',
+  // Faith
+  'chartsBible', 'visitPupilsStanding', 'churchHallFront', 'churchHallBack', 'churchHallVisitors',
+  // Children's home
+  'amaniChildrenCow', 'amaniChildrenCow2', 'amaniLunchLawn', 'amaniToddlerWave', 'amaniTwoToddlers', 'amaniTwoBoys',
+  'amaniToddlerSmile', 'amaniPoultry', 'amaniCow',
+  // Places & visits
+  'yardOverhead', 'yardOverhead2', 'yardGathered', 'laneGathering', 'buildingStairs', 'buildingStairs2',
+  'childrenWalkingHome', 'laneChildren', 'laneKibera', 'laneIronSheets', 'laneFar',
+  'womanClassroom', 'twoWomen', 'libraryVisit',
+];
 
-export const FEATURED_VIDEO_ITEM: GalleryItem =
-  GALLERY_ITEMS.find((item) => item.id === 'video-community-washroom-renovation') ||
-  GALLERY_ITEMS.find((item) => item.type === 'video') ||
-  GALLERY_ITEMS[0];
+export const GALLERY_ITEMS: GalleryItem[] = [
+  FILM_ITEM,
+  ...VIDEO_ITEMS,
+  ...GALLERY_ORDER.map((key) =>
+    fromMedia(MEDIA[key], {
+      isFeatured: FEATURED.includes(key),
+      ...(key === 'yardOverhead' || key === 'washroomCollage' ? { layout: 'wide' as const } : {}),
+    }),
+  ),
+];
+
+export const FEATURED_GALLERY_ITEMS: GalleryItem[] = FEATURED.map(
+  (key) => GALLERY_ITEMS.find((i) => i.id === MEDIA[key].id)!,
+);
+
+export const FEATURED_VIDEO_ITEM: GalleryItem = FILM_ITEM;
 
 export interface CauseInfo {
   label: string;
@@ -643,55 +157,54 @@ export interface CauseInfo {
 
 export const getCauseForCategory = (category: string): CauseInfo => {
   switch (category) {
-    case 'sanitation-repairs':
+    case 'washrooms-repairs':
       return {
-        label: 'Support Facility Upgrades',
-        shortLabel: 'Support Repairs',
+        label: 'Help fund repairs',
+        shortLabel: 'Fund repairs',
         cause: 'Sanitation & Facility Repairs',
-        impactNote: '100% goes directly into on-the-ground materials and construction in Kenya.',
+        impactNote: 'Goes towards building materials and repairs at the schools we support.',
       };
-    case 'classroom-desks':
+    case 'classrooms':
       return {
-        label: 'Support Classroom Desks',
-        shortLabel: 'Support Desks',
+        label: 'Support Westhill classrooms',
+        shortLabel: 'Support classrooms',
         cause: 'Classroom Desks & Spaces',
-        impactNote: '100% goes directly into student desks, boards, and classroom repairs.',
+        impactNote: 'Goes towards desks, boards and classroom repairs.',
       };
-    case 'school-uniforms':
+    case 'books-uniforms':
       return {
-        label: 'Fund School Uniforms',
-        shortLabel: 'Fund Uniforms',
-        cause: 'School Uniforms & Supplies',
-        impactNote: '100% goes directly into tailored uniforms, sweaters, and shoes.',
-      };
-    case 'books-study':
-      return {
-        label: 'Provide Study Books',
-        shortLabel: 'Provide Books',
+        label: 'Give books and uniforms',
+        shortLabel: 'Books & uniforms',
         cause: 'Books & Learning Supplies',
-        impactNote: '100% goes directly into textbooks, workbooks, and curriculum sets.',
+        impactNote: 'Goes towards textbooks, uniforms, bags and school fees.',
       };
-    case 'nutrition-community':
+    case 'meals-kitchen':
       return {
-        label: 'Provide Student Meals',
-        shortLabel: 'Provide Meals',
+        label: 'Help provide lunch',
+        shortLabel: 'Provide lunch',
         cause: 'Nutrition & Daily Meals',
-        impactNote: '100% goes directly into daily lunches, grains, and kitchen supplies.',
+        impactNote: 'Goes towards school lunches and kitchen supplies.',
       };
-    case 'faith-discipleship':
+    case 'faith':
       return {
-        label: 'Support Youth Mentorship',
-        shortLabel: 'Support Mentors',
+        label: 'Support discipleship',
+        shortLabel: 'Support faith',
         cause: 'Faith & Community Mentorship',
-        impactNote: '100% goes directly into community outreach, Bibles, and youth mentorship.',
+        impactNote: 'Goes towards Bibles, lessons and mentoring.',
+      };
+    case 'childrens-home':
+      return {
+        label: 'Support Amani',
+        shortLabel: 'Support Amani',
+        cause: "Amani Children's Home (Living Care, Meals & Campus)",
+        impactNote: "Goes towards daily care at Amani Children's Home.",
       };
     default:
       return {
-        label: 'Support This Program',
-        shortLabel: 'Support',
+        label: 'Give where needed most',
+        shortLabel: 'Give',
         cause: 'Where Needed Most',
-        impactNote: '100% goes directly into on-the-ground programs in Kenya.',
+        impactNote: 'Goes wherever the need is greatest right now.',
       };
   }
 };
-

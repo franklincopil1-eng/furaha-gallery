@@ -12,7 +12,7 @@ export const GalleryClosingCTA: React.FC<GalleryClosingCTAProps> = ({
 }) => {
   return (
     <section
-      aria-label="Become part of the story"
+      aria-label="Give to Furaha"
       className="relative w-full bg-gradient-to-b from-[#140804] via-[#1e0f0a] to-[#110502] text-white py-24 sm:py-28 px-4 sm:px-6 lg:px-8 overflow-hidden border-t border-[#ebdcd0]/10"
     >
       {/* 1. Deep Multi-Layered Atmosphere & Golden Hour Glow */}
@@ -38,7 +38,7 @@ export const GalleryClosingCTA: React.FC<GalleryClosingCTAProps> = ({
         }}
       >
         <img
-          src="/images/discipleship-kibera-church.jpg"
+          src="/media/wh-church-hall-back.jpg"
           alt=""
           className="w-full h-full object-cover object-center scale-105 filter blur-[1px]"
         />
@@ -75,7 +75,7 @@ export const GalleryClosingCTA: React.FC<GalleryClosingCTAProps> = ({
           <span className="inline-block w-2.5 h-2.5 border-t border-l border-[#e5b382]/40" />
         </div>
         <div className="absolute top-0 right-0 flex items-center gap-2 text-[10px] font-mono tracking-widest text-[#e5b382]/30 uppercase">
-          <span>FURAHIA MAISHA // ONGOING IMPACT</span>
+          <span>FURAHIA MAISHA</span>
           <span className="inline-block w-2.5 h-2.5 border-t border-r border-[#e5b382]/40" />
         </div>
         <div className="absolute bottom-0 left-0">
@@ -91,12 +91,12 @@ export const GalleryClosingCTA: React.FC<GalleryClosingCTAProps> = ({
         {/* Curated Eyebrow Badge with Radiant Amber Beacon */}
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-[#e5b382]/25 shadow-[0_0_20px_rgba(229,179,130,0.12)] backdrop-blur-md text-[#e5b382] text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-3">
           <span className="w-1.5 h-1.5 rounded-full bg-[#e5b382] shadow-[0_0_8px_#e5b382] animate-pulse" />
-          <span>Furahia Maisha · Join the Mission</span>
+          <span>Furahia maisha</span>
         </div>
 
         {/* Main Title — Section 2 font size and style */}
         <h2 className="text-[36px] sm:text-[42px] lg:text-[46px] font-semibold text-white tracking-[-2px] mb-2 leading-tight drop-shadow-[0_2px_16px_rgba(0,0,0,0.6)]">
-          See the Work. Become Part of the Story.
+          Help us do more of this.
         </h2>
 
         {/* Subtitle — Section 2 font size and style */}
@@ -106,7 +106,7 @@ export const GalleryClosingCTA: React.FC<GalleryClosingCTAProps> = ({
 
         {/* Body Copy — Section 2 font size */}
         <p className="text-white/85 text-[16px] leading-[1.65] font-light max-w-xl mx-auto mb-8">
-          Every photograph represents a real community, a real moment, and ongoing work that continues beyond the frame.
+          Every photo here is our own, taken on our visits in Kenya.
         </p>
 
         {/* Action Controls */}

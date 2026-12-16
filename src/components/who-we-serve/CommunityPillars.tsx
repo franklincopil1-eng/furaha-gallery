@@ -14,7 +14,7 @@ export const CommunityPillars: React.FC<CommunityPillarsProps> = ({ onSponsorEdu
       icon: BookOpen,
       color: 'bg-[#893d2d]',
       lightColor: 'bg-[#893d2d]/10 text-[#893d2d]',
-      description: 'Covering school fees, exams, uniforms, and learning supplies so children can stay in school.',
+      description: 'School fees, exams, uniforms and books, so children aren’t sent home.',
     },
     {
       key: 'EAT',
@@ -23,7 +23,7 @@ export const CommunityPillars: React.FC<CommunityPillarsProps> = ({ onSponsorEdu
       icon: Utensils,
       color: 'bg-[#9c4d38]',
       lightColor: 'bg-[#9c4d38]/10 text-[#9c4d38]',
-      description: 'Providing daily meals and food staples in partnership with local community centers and homes.',
+      description: 'School lunches at Westhill, and food for Amani.',
     },
     {
       key: 'GROW',
@@ -32,7 +32,7 @@ export const CommunityPillars: React.FC<CommunityPillarsProps> = ({ onSponsorEdu
       icon: HeartHandshake,
       color: 'bg-[#b05f48]',
       lightColor: 'bg-[#b05f48]/10 text-[#b05f48]',
-      description: 'Pairing children with trusted local mentors, character coaching, and personal care essentials.',
+      description: 'Visits, check-ins and basics like soap.',
     },
     {
       key: 'BELIEVE',
@@ -41,7 +41,7 @@ export const CommunityPillars: React.FC<CommunityPillarsProps> = ({ onSponsorEdu
       icon: Compass,
       color: 'bg-[#893d2d]',
       lightColor: 'bg-[#893d2d]/10 text-[#893d2d]',
-      description: 'Sharing Christian values, hope, and spiritual fellowship through local community partnerships.',
+      description: 'Bible lessons and prayer, at school and at home.',
     },
   ];
 
@@ -52,13 +52,13 @@ export const CommunityPillars: React.FC<CommunityPillarsProps> = ({ onSponsorEdu
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
           <span className="text-[#893d2d] text-xs font-bold uppercase tracking-wider block mb-1.5">
-            Core Support Areas
+            What we pay for
           </span>
           <h2 className="text-2xl sm:text-3xl font-bold text-[#201a18] tracking-tight mb-2">
             What Furaha does
           </h2>
           <p className="text-xs sm:text-sm text-[#59524e] font-normal leading-relaxed">
-            Our support in each community focuses on four core areas: education, nutrition, mentorship, and faith.
+            School, food, care and faith, at each place we work.
           </p>
         </div>
 
@@ -98,7 +98,7 @@ export const CommunityPillars: React.FC<CommunityPillarsProps> = ({ onSponsorEdu
         {onSponsorEducation && (
           <div className="mt-6 p-4 rounded-xl bg-white border border-[#ebdcd0] flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
             <p className="text-xs text-[#59524e]">
-              Support a child’s schooling, meals, and daily care in Kenya.
+              Give towards a child’s schooling and meals.
             </p>
             <button
               onClick={onSponsorEducation}

@@ -1,4 +1,5 @@
 import React from 'react';
+import { MEDIA } from '../../data/media';
 import { ArrowRight, Heart, Users, Lock } from 'lucide-react';
 
 interface OurImpactFinalCTAProps {
@@ -15,10 +16,10 @@ export const OurImpactFinalCTA: React.FC<OurImpactFinalCTAProps> = ({
       {/* Background authentic photograph with dark gradient overlay */}
       <div className="absolute inset-0 z-0">
         <picture className="w-full h-full block">
-          <source srcSet="/images/classimage-1.webp" type="image/webp" />
+          <source srcSet={MEDIA.yardOverhead2.webp} type="image/webp" />
           <img
-            src="/images/classimage-1.jpeg"
-            alt="Children and community members in Kenya"
+            src={MEDIA.yardOverhead2.src}
+            alt=""
             className="w-full h-full object-cover object-center opacity-25"
           />
         </picture>
@@ -28,16 +29,16 @@ export const OurImpactFinalCTA: React.FC<OurImpactFinalCTAProps> = ({
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-6 sm:space-y-8">
         
         <span className="text-[#f7e4b7] text-xs font-bold uppercase tracking-wider block">
-          Be Part of the Story
+          Next term
         </span>
 
         <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white leading-tight">
-          The story is still <br className="hidden sm:inline" />
-          <span className="text-[#f7e4b7]">being written.</span>
+          Next term starts soon. <br className="hidden sm:inline" />
+          <span className="text-[#f7e4b7]">Help another child be there.</span>
         </h2>
 
         <p className="text-base sm:text-lg text-[#d4cfcb] leading-relaxed max-w-2xl mx-auto font-light">
-          There are still children and communities who need someone to stand alongside them.
+          Your gift can pay for one more child’s fees, books and lunch.
         </p>
 
         {/* Action Buttons */}
@@ -55,7 +56,7 @@ export const OurImpactFinalCTA: React.FC<OurImpactFinalCTAProps> = ({
           <button
             onClick={onWhoWeServe}
             id="impact-cta-who-we-serve-btn"
-            className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-medium text-sm sm:text-base px-6 py-4 rounded-full transition-colors cursor-pointer backdrop-blur-sm"
+            className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-medium text-sm sm:text-base px-6 py-4 rounded-full transition-colors cursor-pointer"
           >
             <Users className="w-4 h-4 text-[#f7e4b7]" />
             <span>See who we serve</span>

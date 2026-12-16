@@ -4,23 +4,23 @@ import { Camera, MapPin, RefreshCw, ShieldCheck } from 'lucide-react';
 export const AccountabilitySection: React.FC = () => {
   const pillars = [
     {
-      title: 'Real photography',
-      description: 'Authentic media from Furaha activities and community visits in Kenya.',
+      title: 'Our own photos',
+      description: 'Taken on our visits. No stock photos.',
       icon: Camera,
     },
     {
-      title: 'Real communities',
-      description: 'Specific locations and partners where the work actually takes place.',
+      title: 'Named places',
+      description: 'Westhill in Nairobi and Amani in Kisumu.',
       icon: MapPin,
     },
     {
-      title: 'Real updates',
-      description: 'Ongoing dispatches and reports as field initiatives develop.',
+      title: 'Updates after visits',
+      description: 'We add photos and short reports after each visit.',
       icon: RefreshCw,
     },
     {
-      title: 'Real accountability',
-      description: 'Information published only when supported by Furaha records.',
+      title: 'Ask us anything',
+      description: 'Write to us and we’ll answer.',
       icon: ShieldCheck,
     },
   ];
@@ -32,13 +32,13 @@ export const AccountabilitySection: React.FC = () => {
         {/* Section Header */}
         <div className="max-w-3xl mb-10 sm:mb-14">
           <span className="text-[#893d2d] text-xs font-bold uppercase tracking-wider block mb-2">
-            Commitment to Truth
+            Seeing for yourself
           </span>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#201a18] tracking-tight mb-3">
-            We believe you should be able to see the work.
+            You should be able to see the work
           </h2>
           <p className="text-sm sm:text-base text-[#59524e] font-normal leading-relaxed">
-            Furaha shares real updates, authentic photographs, and documented accounts from the field, ensuring donors can witness the genuine fruit of their support.
+            Every photo on this site is our own, taken on our visits. Want to know more about any of it? Email us.
           </p>
         </div>
 

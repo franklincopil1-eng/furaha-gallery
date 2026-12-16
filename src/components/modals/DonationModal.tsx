@@ -45,17 +45,17 @@ export const DonationModal: React.FC<DonationModalProps> = ({
     {
       amount: 100,
       label: '$100',
-      impactNote: 'Provides comprehensive healthcare, nutritional support & mentorship.',
+      impactNote: 'Helps with meals and care for a child.',
     },
     {
       amount: 500,
       label: '$500',
-      impactNote: 'Equips an entire learning center with classroom resources & nutrition.',
+      impactNote: 'A larger gift towards books, supplies and meals.',
     },
     {
       amount: 'other',
       label: 'Other',
-      impactNote: 'Every contribution brings hope and transforming love to a child.',
+      impactNote: 'Any amount helps.',
     },
   ];
 
@@ -100,14 +100,14 @@ export const DonationModal: React.FC<DonationModalProps> = ({
 
           <div className="flex items-center gap-2 text-[#f4b83e] text-xs font-bold uppercase tracking-wider mb-1">
             <BookOpen className="w-4 h-4" />
-            <span>Direct Child Support</span>
+            <span>Give</span>
           </div>
 
           <h3 className="text-2xl sm:text-3xl font-black font-display text-white">
-            Give Life & Hope to a Child
+            Give to a child in Kenya
           </h3>
           <p className="text-xs sm:text-sm text-white/85 mt-1">
-            Furaha Ministries • 100% committed to transparent stewardship
+            Furaha Ministries · Payments handled by Givebutter
           </p>
         </div>
 
@@ -119,11 +119,11 @@ export const DonationModal: React.FC<DonationModalProps> = ({
                 <Check className="w-8 h-8 stroke-[3]" />
               </div>
               <h4 className="text-2xl font-black text-[#893d2d] mb-2 font-display">
-                Thank You for Your Generosity!
+                Thank you
               </h4>
               <p className="text-gray-600 text-sm leading-relaxed max-w-md mx-auto mb-6">
                 Your pledge of <strong>${currentAmountValue} ({frequency})</strong> directed to{' '}
-                <strong>{selectedCause}</strong> will touch lives in Kenya immediately. God bless you!
+                <strong>{selectedCause}</strong>. Givebutter will take the payment and email your receipt.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
                 <button
@@ -174,7 +174,7 @@ export const DonationModal: React.FC<DonationModalProps> = ({
                   >
                     <span>Give Monthly</span>
                     <span className="absolute -top-2 right-2 bg-[#f4b83e] text-[#2d1e16] text-[9px] font-black uppercase px-2 py-0.5 rounded-full shadow-xs">
-                      Best Impact
+                      Helps us plan
                     </span>
                   </button>
                 </div>
@@ -224,7 +224,7 @@ export const DonationModal: React.FC<DonationModalProps> = ({
                   <BookOpen className="w-4 h-4 shrink-0 mt-0.5 text-[#893d2d]" />
                   <span>
                     {donationOptions.find((o) => o.amount === selectedAmount)?.impactNote ||
-                      'Every gift empowers a child to step out of vulnerability.'}
+                      'Every gift helps a child stay in school.'}
                   </span>
                 </div>
               </div>
@@ -240,15 +240,14 @@ export const DonationModal: React.FC<DonationModalProps> = ({
                   className="w-full bg-white border border-gray-300 rounded-xl p-3 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#893d2d]"
                 >
                   <option value="Where Needed Most">Where Needed Most (General Fund)</option>
-                  <optgroup label="2027 Supported Projects in Kenya">
-                    <option value="West Hill School">West Hill School (Tuition, Uniforms & Learning)</option>
-                    <option value="Amani Children's Home">Amani Children's Home (Living Care, Meals & Campus)</option>
-                    <option value="Cry of a Young One">Cry of a Young One (Nairobi Orphan Living & Schooling)</option>
+                  <optgroup label="Where should it go?">
+                    <option value="West Hill School">Westhill school (fees, uniforms, books)</option>
+                    <option value="Amani Children's Home">Amani Children's Home (schooling and meals)</option>
                   </optgroup>
                   <optgroup label="Core Impact Pillars">
-                    <option value="Nutrition">Nutrition & Daily Meal Program</option>
-                    <option value="Education">Education & School Scholarship Fund</option>
-                    <option value="Discipleship">Discipleship & Spiritual Mentorship</option>
+                    <option value="Nutrition">Meals</option>
+                    <option value="Education">School fees and books</option>
+                    <option value="Discipleship">Bible lessons and care</option>
                   </optgroup>
                 </select>
               </div>
@@ -272,7 +271,7 @@ export const DonationModal: React.FC<DonationModalProps> = ({
                   onClick={handleSimulateDonation}
                   className="w-full bg-[#f4f1ed] hover:bg-[#e8e2d8] text-[#555] font-semibold text-xs py-2.5 rounded-xl transition-colors text-center"
                 >
-                  Submit Pledge or offline inquiry
+                  Send a pledge instead
                 </button>
               </div>
 

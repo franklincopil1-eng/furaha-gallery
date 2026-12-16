@@ -73,7 +73,7 @@ export const MediaLightboxModal: React.FC<MediaLightboxModalProps> = ({
             <div className="p-4 bg-black/40 border-b border-white/10 flex items-center justify-between">
               <div className="flex items-center gap-2 text-xs font-semibold text-[#f7e4b7]">
                 {item.isVideo ? <Film className="w-4 h-4 text-[#ef802e]" /> : <Camera className="w-4 h-4" />}
-                <span>{item.isVideo ? 'Field Video Footage · Kenya' : 'Field Documentation · Kenya'}</span>
+                <span>{item.isVideo ? 'Video' : 'Photo'}</span>
               </div>
               <button
                 onClick={onClose}
@@ -96,10 +96,6 @@ export const MediaLightboxModal: React.FC<MediaLightboxModalProps> = ({
                   className="w-full h-full object-contain"
                 >
                   <source src={item.videoSrc} type="video/mp4" />
-                  <source src="/videos/community-washroom-transformation.mp4" type="video/mp4" />
-                  <source src="/westhill_sanitation.mp4" type="video/mp4" />
-                  <source src="/amani-sanitation.mp4" type="video/mp4" />
-                  <source src="/video.mp4" type="video/mp4" />
                   Your browser does not support video playback.
                 </video>
               ) : (

@@ -1,4 +1,5 @@
 import React from 'react';
+import { MEDIA } from '../../data/media';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   School,
@@ -16,7 +17,7 @@ import {
   GraduationCap,
 } from 'lucide-react';
 
-export type HarmonizedProjectTab = 'all' | 'west-hill' | 'amani' | 'cry-of-a-young-one';
+export type HarmonizedProjectTab = 'all' | 'west-hill' | 'amani';
 
 interface ProjectHarmonizationTabsProps {
   activeTab: HarmonizedProjectTab;
@@ -35,28 +36,18 @@ export const ProjectHarmonizationTabs: React.FC<ProjectHarmonizationTabsProps> =
       label: 'All Initiatives',
       shortLabel: 'Overview',
       icon: Layers,
-      badge: 'All Communities',
     },
     {
       id: 'west-hill' as HarmonizedProjectTab,
-      label: 'West Hill School',
-      shortLabel: 'West Hill',
+      label: 'Westhill School',
+      shortLabel: 'Westhill',
       icon: School,
-      badge: '120+ Students',
     },
     {
       id: 'amani' as HarmonizedProjectTab,
       label: "Amani Children's Home",
       shortLabel: 'Amani Home',
       icon: Home,
-      badge: '45+ Residents',
-    },
-    {
-      id: 'cry-of-a-young-one' as HarmonizedProjectTab,
-      label: 'Cry of a Young One',
-      shortLabel: 'Cry of a Young One',
-      icon: Heart,
-      badge: '6 Orphaned Children',
     },
   ];
 
@@ -67,14 +58,13 @@ export const ProjectHarmonizationTabs: React.FC<ProjectHarmonizationTabsProps> =
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
           <p className="text-xs font-bold uppercase tracking-widest text-[#893d2d] mb-2">
-            2027 Supported Field Initiatives
+            Where your gift goes
           </p>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#201a18] tracking-tight">
-            Supported Projects in Kenya
+            The communities we support
           </h2>
           <p className="mt-2.5 text-sm sm:text-base text-[#5c544e] max-w-2xl mx-auto leading-relaxed">
-            Heading into 2027, every initiative supported by Furaha is documented with distinct headcounts,
-            operational needs, and stories—enabling donors to give directly to specific causes.
+            Choose one, and your gift goes straight to it.
           </p>
         </div>
 
@@ -97,13 +87,6 @@ export const ProjectHarmonizationTabs: React.FC<ProjectHarmonizationTabsProps> =
                 >
                   <Icon className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-white' : 'text-[#893d2d]'}`} />
                   <span>{tab.label}</span>
-                  <span
-                    className={`hidden sm:inline-block text-[11px] font-normal ${
-                      isActive ? 'text-white/80' : 'text-[#7d7168]'
-                    }`}
-                  >
-                    · {tab.badge}
-                  </span>
                 </button>
               );
             })}
@@ -125,18 +108,17 @@ export const ProjectHarmonizationTabs: React.FC<ProjectHarmonizationTabsProps> =
                 {/* Left Visual Banner */}
                 <div className="lg:col-span-5 space-y-4">
                   <div className="relative rounded-2xl overflow-hidden aspect-[4/3] bg-stone-100 border border-[#ebdcd0] shadow-xs">
-                    <img
-                      src="/images/classimage-1.jpeg"
-                      alt="West Hill students learning in classroom"
-                      className="w-full h-full object-cover"
-                    />
+                    <picture>
+                      <source srcSet={MEDIA.salimFullClass.webp} type="image/webp" />
+                      <img src={MEDIA.salimFullClass.src} alt={MEDIA.salimFullClass.alt} className="w-full h-full object-cover" loading="lazy" />
+                    </picture>
                     <div className="absolute top-3 left-3 bg-[#0284c7] text-white text-xs font-bold px-3 py-1 rounded-full shadow-sm flex items-center gap-1.5">
                       <School className="w-3.5 h-3.5" />
                       <span>Community School</span>
                     </div>
                     <div className="absolute bottom-3 left-3 bg-white/95 text-[#201a18] text-xs font-semibold px-3 py-1 rounded-full shadow-xs flex items-center gap-1.5 backdrop-blur-xs">
                       <MapPin className="w-3.5 h-3.5 text-[#893d2d]" />
-                      <span>Central Kenya Highland Ridge</span>
+                      <span>Kibera, Nairobi</span>
                     </div>
                   </div>
 
@@ -147,13 +129,13 @@ export const ProjectHarmonizationTabs: React.FC<ProjectHarmonizationTabsProps> =
                         <GraduationCap className="w-5 h-5" />
                       </div>
                       <div>
-                        <h4 className="text-sm font-bold text-[#201a18]">Teacher Salim & Local Faculty</h4>
-                        <p className="text-xs text-[#7d7168]">Guiding students through daily classroom lessons</p>
+                        <h4 className="text-sm font-bold text-[#201a18]">Teacher Salim</h4>
+                        <p className="text-xs text-[#7d7168]">Teaches the younger classes</p>
                       </div>
                     </div>
-                    <p className="text-xs text-[#59524e] leading-relaxed italic">
-                      "When school fees and supplies are secured, our children don't just stay in school—they
-                      excel. Every child deserves to sit at a desk with textbooks and hope."
+                    <p className="text-xs text-[#59524e] leading-relaxed">
+                      Teacher Salim teaches the younger classes at Westhill. You will see him in many of the photos
+                      on this site.
                     </p>
                   </div>
                 </div>
@@ -162,60 +144,39 @@ export const ProjectHarmonizationTabs: React.FC<ProjectHarmonizationTabsProps> =
                 <div className="lg:col-span-7 space-y-6">
                   <div>
                     <p className="text-xs font-bold uppercase tracking-wider text-[#893d2d] mb-1">
-                      Central Kenya · Primary & Junior Secondary Education
+                      Kibera, Nairobi · Primary & Junior Secondary Education
                     </p>
                     <h3 className="text-2xl sm:text-3xl font-extrabold text-[#201a18] tracking-tight">
-                      West Hill School
+                      Westhill Community School
                     </h3>
                     <p className="mt-2 text-sm text-[#59524e] leading-relaxed">
-                      West Hill is a community learning center serving children who face severe economic barriers
-                      to continuing their education. Without assistance for mandatory tuition levies, uniforms, and
-                      books, students are often forced to stay home.
+                      A small school in Kibera. When a family can&apos;t pay the fees or buy a uniform and books, the child
+                      gets sent home. We cover the gap.
                     </p>
-                  </div>
-
-                  {/* Key Metrics Grid */}
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    <div className="bg-[#faf6f0] p-3.5 rounded-xl border border-[#ebdcd0] text-center">
-                      <span className="block text-2xl font-black text-[#893d2d]">120+</span>
-                      <span className="text-[11px] font-bold text-[#6a5e55]">Students Supported</span>
-                    </div>
-                    <div className="bg-[#faf6f0] p-3.5 rounded-xl border border-[#ebdcd0] text-center">
-                      <span className="block text-2xl font-black text-[#0284c7]">$15<span className="text-xs">/mo</span></span>
-                      <span className="text-[11px] font-bold text-[#6a5e55]">Tuition Need / Child</span>
-                    </div>
-                    <div className="bg-[#faf6f0] p-3.5 rounded-xl border border-[#ebdcd0] text-center">
-                      <span className="block text-2xl font-black text-[#16a34a]">100%</span>
-                      <span className="text-[11px] font-bold text-[#6a5e55]">Uniform Assistance</span>
-                    </div>
-                    <div className="bg-[#faf6f0] p-3.5 rounded-xl border border-[#ebdcd0] text-center">
-                      <span className="block text-2xl font-black text-[#d97706]">120</span>
-                      <span className="text-[11px] font-bold text-[#6a5e55]">Daily Midday Lunches</span>
-                    </div>
                   </div>
 
                   {/* What Furaha Provides & 2027 Goals */}
                   <div className="space-y-4 pt-1">
                     <div>
                       <h4 className="text-xs font-bold uppercase tracking-wider text-[#201a18] mb-2">
-                        Core Program Support:
+                        What Furaha pays for:
                       </h4>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#59524e]">
                         <div className="flex items-center gap-2">
                           <CheckCircle2 className="w-4 h-4 text-[#16a34a] shrink-0" />
-                          <span>Tuition aid & KCPE/KPSEA examination fees</span>
+                          <span>School fees and exam fees</span>
                         </div>
                         <div className="flex items-center gap-2">
                           <CheckCircle2 className="w-4 h-4 text-[#16a34a] shrink-0" />
-                          <span>School uniforms, sturdy shoes & physical kits</span>
+                          <span>Uniforms and shoes</span>
                         </div>
                         <div className="flex items-center gap-2">
                           <CheckCircle2 className="w-4 h-4 text-[#16a34a] shrink-0" />
-                          <span>Curriculum textbooks & stationery sets</span>
+                          <span>Textbooks and stationery</span>
                         </div>
                         <div className="flex items-center gap-2">
                           <CheckCircle2 className="w-4 h-4 text-[#16a34a] shrink-0" />
-                          <span>Daily warm lunch prepared on campus</span>
+                          <span>Help with school lunch</span>
                         </div>
                       </div>
                     </div>
@@ -223,11 +184,10 @@ export const ProjectHarmonizationTabs: React.FC<ProjectHarmonizationTabsProps> =
                     <div className="bg-[#f5efe8] p-4 rounded-2xl border border-[#e8dccd]">
                       <h4 className="text-xs font-bold text-[#893d2d] uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
                         <Calendar className="w-3.5 h-3.5" />
-                        <span>2027 Harmonization Goals:</span>
+                        <span>What we&apos;re raising money for next:</span>
                       </h4>
                       <p className="text-xs text-[#5c534d] leading-relaxed">
-                        Onboard incoming Grade 1 students before January term, replace weathered wooden classroom desks,
-                        and ensure full textbook coverage for the Grade 7 & 8 CBC junior secondary curriculum.
+                        New desks, Grade 1 places for January, and textbooks for Grades 7 and 8.
                       </p>
                     </div>
                   </div>
@@ -239,7 +199,7 @@ export const ProjectHarmonizationTabs: React.FC<ProjectHarmonizationTabsProps> =
                       className="inline-flex items-center gap-2 bg-[#893d2d] hover:bg-[#733123] text-white text-xs sm:text-sm font-bold px-6 py-3 rounded-full shadow-md hover:shadow-lg transition-all cursor-pointer"
                     >
                       <Heart className="w-4 h-4 fill-white" />
-                      <span>Give Directly to West Hill</span>
+                      <span>Give to Westhill</span>
                       <ArrowRight className="w-4 h-4" />
                     </button>
                     <span className="text-xs text-[#71665e]">
@@ -264,18 +224,17 @@ export const ProjectHarmonizationTabs: React.FC<ProjectHarmonizationTabsProps> =
                 {/* Left Visual Banner */}
                 <div className="lg:col-span-5 space-y-4">
                   <div className="relative rounded-2xl overflow-hidden aspect-[4/3] bg-stone-100 border border-[#ebdcd0] shadow-xs">
-                    <img
-                      src="/images/field-community-6.jpg"
-                      alt="Children gathered in fellowship at Amani Children's Home"
-                      className="w-full h-full object-cover"
-                    />
+                    <picture>
+                      <source srcSet={MEDIA.amaniTwoToddlers.webp} type="image/webp" />
+                      <img src={MEDIA.amaniTwoToddlers.src} alt={MEDIA.amaniTwoToddlers.alt} className="w-full h-full object-cover" loading="lazy" />
+                    </picture>
                     <div className="absolute top-3 left-3 bg-[#893d2d] text-white text-xs font-bold px-3 py-1 rounded-full shadow-sm flex items-center gap-1.5">
                       <Home className="w-3.5 h-3.5" />
-                      <span>Residential Care & Home</span>
+                      <span>Children&apos;s home</span>
                     </div>
                     <div className="absolute bottom-3 left-3 bg-white/95 text-[#201a18] text-xs font-semibold px-3 py-1 rounded-full shadow-xs flex items-center gap-1.5 backdrop-blur-xs">
                       <MapPin className="w-3.5 h-3.5 text-[#893d2d]" />
-                      <span>Kiambu County, Central Kenya</span>
+                      <span>Kisumu, Kenya</span>
                     </div>
                   </div>
 
@@ -283,14 +242,11 @@ export const ProjectHarmonizationTabs: React.FC<ProjectHarmonizationTabsProps> =
                   <div className="bg-[#fcf8f4] border border-[#f0dfd0] rounded-2xl p-4 sm:p-5">
                     <h4 className="text-xs font-bold uppercase tracking-wider text-[#893d2d] mb-2 flex items-center gap-1.5">
                       <ShieldCheck className="w-4 h-4" />
-                      <span>Campus Infrastructure & Living Care</span>
+                      <span>At the home</span>
                     </h4>
-                    <ul className="text-xs text-[#59524e] space-y-1.5">
-                      <li>• Family-style cottage dormitories with house mothers</li>
-                      <li>• Dedicated study hall, library, and homework tutoring</li>
-                      <li>• Clean borehole water filtration & modern sanitation</li>
-                      <li>• Sustainable kitchen garden providing fresh produce</li>
-                    </ul>
+                    <p className="text-xs text-[#59524e] leading-relaxed">
+                      The home keeps its own chickens and cows. Photos and videos from our April 2025 visit are in the gallery.
+                    </p>
                   </div>
                 </div>
 
@@ -298,35 +254,15 @@ export const ProjectHarmonizationTabs: React.FC<ProjectHarmonizationTabsProps> =
                 <div className="lg:col-span-7 space-y-6">
                   <div>
                     <p className="text-xs font-bold uppercase tracking-wider text-[#893d2d] mb-1">
-                      Kiambu County · Residential Sanctuary & Family Care
+                      Kisumu · Children&apos;s home
                     </p>
                     <h3 className="text-2xl sm:text-3xl font-extrabold text-[#201a18] tracking-tight">
                       Amani Children's Home
                     </h3>
                     <p className="mt-2 text-sm text-[#59524e] leading-relaxed">
-                      A permanent sanctuary providing orphaned and vulnerable children with secure housing,
-                      wholesome meals, educational sponsorships, and unconditional spiritual family care.
+                      A home in Kisumu for children who&apos;ve lost their parents or can&apos;t live with family. We help pay
+                      for their schooling and meals.
                     </p>
-                  </div>
-
-                  {/* Key Metrics Grid */}
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    <div className="bg-[#faf6f0] p-3.5 rounded-xl border border-[#ebdcd0] text-center">
-                      <span className="block text-2xl font-black text-[#893d2d]">45+</span>
-                      <span className="text-[11px] font-bold text-[#6a5e55]">Resident Children</span>
-                    </div>
-                    <div className="bg-[#faf6f0] p-3.5 rounded-xl border border-[#ebdcd0] text-center">
-                      <span className="block text-2xl font-black text-[#d97706]">135</span>
-                      <span className="text-[11px] font-bold text-[#6a5e55]">Daily Warm Meals</span>
-                    </div>
-                    <div className="bg-[#faf6f0] p-3.5 rounded-xl border border-[#ebdcd0] text-center">
-                      <span className="block text-2xl font-black text-[#16a34a]">100%</span>
-                      <span className="text-[11px] font-bold text-[#6a5e55]">School Attendance</span>
-                    </div>
-                    <div className="bg-[#faf6f0] p-3.5 rounded-xl border border-[#ebdcd0] text-center">
-                      <span className="block text-2xl font-black text-[#0284c7]">6+</span>
-                      <span className="text-[11px] font-bold text-[#6a5e55]">Years in Partnership</span>
-                    </div>
                   </div>
 
                   {/* What Furaha Provides & 2027 Goals */}
@@ -338,19 +274,19 @@ export const ProjectHarmonizationTabs: React.FC<ProjectHarmonizationTabsProps> =
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#59524e]">
                         <div className="flex items-center gap-2">
                           <CheckCircle2 className="w-4 h-4 text-[#16a34a] shrink-0" />
-                          <span>Full primary & secondary school sponsorships</span>
+                          <span>School fees</span>
                         </div>
                         <div className="flex items-center gap-2">
                           <CheckCircle2 className="w-4 h-4 text-[#16a34a] shrink-0" />
-                          <span>3 daily nutritional meals & clean water</span>
+                          <span>Food for the home</span>
                         </div>
                         <div className="flex items-center gap-2">
                           <CheckCircle2 className="w-4 h-4 text-[#16a34a] shrink-0" />
-                          <span>Textbooks, uniforms, and study supplies</span>
+                          <span>Textbooks and uniforms</span>
                         </div>
                         <div className="flex items-center gap-2">
                           <CheckCircle2 className="w-4 h-4 text-[#16a34a] shrink-0" />
-                          <span>Daily mentorship, counseling, and spiritual devotions</span>
+                          <span>Visits and prayer</span>
                         </div>
                       </div>
                     </div>
@@ -358,11 +294,11 @@ export const ProjectHarmonizationTabs: React.FC<ProjectHarmonizationTabsProps> =
                     <div className="bg-[#f5efe8] p-4 rounded-2xl border border-[#e8dccd]">
                       <h4 className="text-xs font-bold text-[#893d2d] uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
                         <Calendar className="w-3.5 h-3.5" />
-                        <span>2027 Harmonization Goals:</span>
+                        <span>What we&apos;re raising money for next:</span>
                       </h4>
                       <p className="text-xs text-[#5c534d] leading-relaxed">
-                        Secure secondary boarding school tuition sponsors for graduating Class 8 students, replenish bulk dry
-                        pantry supplies (maize, beans, cooking oil), and expand study hall textbooks.
+                        Secondary school fees for the children finishing primary, maize, beans and cooking oil for the store, and more
+                        books to study with.
                       </p>
                     </div>
                   </div>
@@ -374,142 +310,11 @@ export const ProjectHarmonizationTabs: React.FC<ProjectHarmonizationTabsProps> =
                       className="inline-flex items-center gap-2 bg-[#893d2d] hover:bg-[#733123] text-white text-xs sm:text-sm font-bold px-6 py-3 rounded-full shadow-md hover:shadow-lg transition-all cursor-pointer"
                     >
                       <Heart className="w-4 h-4 fill-white" />
-                      <span>Give Directly to Amani Home</span>
+                      <span>Give to Amani</span>
                       <ArrowRight className="w-4 h-4" />
                     </button>
                     <span className="text-xs text-[#71665e]">
                       $30/month provides full living care, meals & schooling
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          )}
-
-          {activeTab === 'cry-of-a-young-one' && (
-            <motion.div
-              key="tab-cry"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.3 }}
-              className="bg-white rounded-3xl border border-[#ebdcd0] p-6 sm:p-9 shadow-md overflow-hidden"
-            >
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                {/* Left Visual Banner */}
-                <div className="lg:col-span-5 space-y-4">
-                  <div className="relative rounded-2xl overflow-hidden aspect-[4/3] bg-stone-100 border border-[#ebdcd0] shadow-xs">
-                    <img
-                      src="/images/field-outreach-14.jpg"
-                      alt="Cry of a Young One community outreach in Nairobi Kenya"
-                      className="w-full h-full object-cover"
-                    />
-                    <div className="absolute top-3 left-3 bg-[#b91c1c] text-white text-xs font-bold px-3 py-1 rounded-full shadow-sm flex items-center gap-1.5">
-                      <Heart className="w-3.5 h-3.5" />
-                      <span>Orphaned Siblings Initiative</span>
-                    </div>
-                    <div className="absolute bottom-3 left-3 bg-white/95 text-[#201a18] text-xs font-semibold px-3 py-1 rounded-full shadow-xs flex items-center gap-1.5 backdrop-blur-xs">
-                      <MapPin className="w-3.5 h-3.5 text-[#893d2d]" />
-                      <span>Nairobi / Huruma, Kenya</span>
-                    </div>
-                  </div>
-
-                  {/* Sibling Preservation Note */}
-                  <div className="bg-[#fcf8f4] border border-[#f0dfd0] rounded-2xl p-4 sm:p-5">
-                    <h4 className="text-sm font-bold text-[#201a18] mb-1">Keeping Siblings United</h4>
-                    <p className="text-xs text-[#59524e] leading-relaxed">
-                      Following the sudden loss of both parents, these 6 children faced immediate displacement and
-                      separation across informal settlements. Furaha stepped in to secure an apartment home so they could
-                      grow up together in safety and dignity.
-                    </p>
-                  </div>
-                </div>
-
-                {/* Right Details & Metrics */}
-                <div className="lg:col-span-7 space-y-6">
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-wider text-[#893d2d] mb-1">
-                      Nairobi · Family Preservation & Housing Stability
-                    </p>
-                    <h3 className="text-2xl sm:text-3xl font-extrabold text-[#201a18] tracking-tight">
-                      Cry of a Young One
-                    </h3>
-                    <p className="mt-2 text-sm text-[#59524e] leading-relaxed">
-                      A dedicated Nairobi initiative providing apartment living assistance, schooling tuition, and daily
-                      sustenance for 6 orphaned children who lost both parents.
-                    </p>
-                  </div>
-
-                  {/* Key Metrics Grid */}
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    <div className="bg-[#faf6f0] p-3.5 rounded-xl border border-[#ebdcd0] text-center">
-                      <span className="block text-2xl font-black text-[#893d2d]">6</span>
-                      <span className="text-[11px] font-bold text-[#6a5e55]">Orphaned Children</span>
-                    </div>
-                    <div className="bg-[#faf6f0] p-3.5 rounded-xl border border-[#ebdcd0] text-center">
-                      <span className="block text-2xl font-black text-[#16a34a]">1</span>
-                      <span className="text-[11px] font-bold text-[#6a5e55]">Secure Apartment Home</span>
-                    </div>
-                    <div className="bg-[#faf6f0] p-3.5 rounded-xl border border-[#ebdcd0] text-center">
-                      <span className="block text-2xl font-black text-[#0284c7]">100%</span>
-                      <span className="text-[11px] font-bold text-[#6a5e55]">School Attendance</span>
-                    </div>
-                    <div className="bg-[#faf6f0] p-3.5 rounded-xl border border-[#ebdcd0] text-center">
-                      <span className="block text-2xl font-black text-[#d97706]">3</span>
-                      <span className="text-[11px] font-bold text-[#6a5e55]">Daily Meals Provided</span>
-                    </div>
-                  </div>
-
-                  {/* What Furaha Provides & 2027 Goals */}
-                  <div className="space-y-4 pt-1">
-                    <div>
-                      <h4 className="text-xs font-bold uppercase tracking-wider text-[#201a18] mb-2">
-                        What Furaha Provides for Cry of a Young One:
-                      </h4>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#59524e]">
-                        <div className="flex items-center gap-2">
-                          <CheckCircle2 className="w-4 h-4 text-[#16a34a] shrink-0" />
-                          <span>Monthly apartment rent & safe housing stability</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <CheckCircle2 className="w-4 h-4 text-[#16a34a] shrink-0" />
-                          <span>School fees, tuition, and term examination levies</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <CheckCircle2 className="w-4 h-4 text-[#16a34a] shrink-0" />
-                          <span>Daily food, cooking gas, and basic domestic utilities</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <CheckCircle2 className="w-4 h-4 text-[#16a34a] shrink-0" />
-                          <span>Textbooks, uniforms, and mentorship oversight</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="bg-[#f5efe8] p-4 rounded-2xl border border-[#e8dccd]">
-                      <h4 className="text-xs font-bold text-[#893d2d] uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
-                        <Calendar className="w-3.5 h-3.5" />
-                        <span>2027 Harmonization Goals:</span>
-                      </h4>
-                      <p className="text-xs text-[#5c534d] leading-relaxed">
-                        Establish dedicated recurring monthly rent sponsorship for the apartment, ensure steady tuition
-                        coverage for the school year, and support the eldest children transitioning into secondary vocational studies.
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Direct Donation Action */}
-                  <div className="pt-2 flex flex-wrap items-center gap-3">
-                    <button
-                      onClick={() => onDonateToCause('Cry of a Young One')}
-                      className="inline-flex items-center gap-2 bg-[#893d2d] hover:bg-[#733123] text-white text-xs sm:text-sm font-bold px-6 py-3 rounded-full shadow-md hover:shadow-lg transition-all cursor-pointer"
-                    >
-                      <Heart className="w-4 h-4 fill-white" />
-                      <span>Give Directly to Cry of a Young One</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </button>
-                    <span className="text-xs text-[#71665e]">
-                      Directly sponsors apartment living assistance & school tuition
                     </span>
                   </div>
                 </div>
@@ -526,7 +331,7 @@ export const ProjectHarmonizationTabs: React.FC<ProjectHarmonizationTabsProps> =
               transition={{ duration: 0.3 }}
               className="bg-[#faf7f2] rounded-3xl border border-[#ebdcd0] p-6 sm:p-8"
             >
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 
                 {/* 1. West Hill Preview Card */}
                 <div
@@ -535,26 +340,25 @@ export const ProjectHarmonizationTabs: React.FC<ProjectHarmonizationTabsProps> =
                 >
                   <div>
                     <div className="relative rounded-xl overflow-hidden aspect-[16/10] mb-4 bg-stone-100">
-                      <img
-                        src="/images/classimage-1.jpeg"
-                        alt="West Hill School"
-                        className="w-full h-full object-cover"
-                      />
+                      <picture>
+                        <source srcSet={MEDIA.yardOverhead2.webp} type="image/webp" />
+                        <img src={MEDIA.yardOverhead2.src} alt={MEDIA.yardOverhead2.alt} className="w-full h-full object-cover" loading="lazy" />
+                      </picture>
                       <span className="absolute top-2 left-2 bg-[#0284c7] text-white text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">
                         School
                       </span>
                     </div>
                     <div className="flex items-center gap-1 text-xs font-semibold text-[#893d2d] mb-1">
                       <MapPin className="w-3.5 h-3.5" />
-                      <span>Central Kenya</span>
+                      <span>Kibera, Nairobi</span>
                     </div>
-                    <h3 className="text-lg font-bold text-[#201a18]">West Hill School</h3>
+                    <h3 className="text-lg font-bold text-[#201a18]">Westhill School</h3>
                     <p className="text-xs text-[#59524e] mt-1.5 leading-relaxed line-clamp-2">
-                      120+ students supported with tuition relief, mandatory uniforms, textbooks, and guidance from Teacher Salim.
+                      Fees, uniforms and books for pupils in Teacher Salim’s school.
                     </p>
                   </div>
                   <div className="mt-4 pt-3 border-t border-[#f0e6dc] flex items-center justify-between text-xs font-bold text-[#893d2d]">
-                    <span>View Project Details</span>
+                    <span>See details</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </div>
                 </div>
@@ -566,57 +370,25 @@ export const ProjectHarmonizationTabs: React.FC<ProjectHarmonizationTabsProps> =
                 >
                   <div>
                     <div className="relative rounded-xl overflow-hidden aspect-[16/10] mb-4 bg-stone-100">
-                      <img
-                        src="/images/field-community-6.jpg"
-                        alt="Amani Children's Home"
-                        className="w-full h-full object-cover"
-                      />
+                      <picture>
+                        <source srcSet={MEDIA.amaniLunchLawn.webp} type="image/webp" />
+                        <img src={MEDIA.amaniLunchLawn.src} alt={MEDIA.amaniLunchLawn.alt} className="w-full h-full object-cover" loading="lazy" />
+                      </picture>
                       <span className="absolute top-2 left-2 bg-[#893d2d] text-white text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">
-                        Residential Home
+                        Children’s home
                       </span>
                     </div>
                     <div className="flex items-center gap-1 text-xs font-semibold text-[#893d2d] mb-1">
                       <MapPin className="w-3.5 h-3.5" />
-                      <span>Kiambu County</span>
+                      <span>Kisumu</span>
                     </div>
                     <h3 className="text-lg font-bold text-[#201a18]">Amani Children's Home</h3>
                     <p className="text-xs text-[#59524e] mt-1.5 leading-relaxed line-clamp-2">
-                      A loving home providing permanent shelter, 135 daily warm meals, and full school sponsorship for 45+ children.
+                      A home in Kisumu for children without parents. We help with schooling and meals.
                     </p>
                   </div>
                   <div className="mt-4 pt-3 border-t border-[#f0e6dc] flex items-center justify-between text-xs font-bold text-[#893d2d]">
-                    <span>View Project Details</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </div>
-                </div>
-
-                {/* 3. Cry of a Young One Preview Card */}
-                <div
-                  onClick={() => onTabChange('cry-of-a-young-one')}
-                  className="bg-white rounded-2xl border border-[#ebdcd0] p-5 shadow-xs hover:shadow-md transition-all cursor-pointer hover:border-[#893d2d]/50 flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="relative rounded-xl overflow-hidden aspect-[16/10] mb-4 bg-stone-100">
-                      <img
-                        src="/images/field-outreach-14.jpg"
-                        alt="Cry of a Young One"
-                        className="w-full h-full object-cover"
-                      />
-                      <span className="absolute top-2 left-2 bg-[#b91c1c] text-white text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">
-                        Orphan Initiative
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-1 text-xs font-semibold text-[#893d2d] mb-1">
-                      <MapPin className="w-3.5 h-3.5" />
-                      <span>Nairobi / Huruma</span>
-                    </div>
-                    <h3 className="text-lg font-bold text-[#201a18]">Cry of a Young One</h3>
-                    <p className="text-xs text-[#59524e] mt-1.5 leading-relaxed line-clamp-2">
-                      Apartment living assistance and schooling support preserving 6 orphaned siblings together following parental loss.
-                    </p>
-                  </div>
-                  <div className="mt-4 pt-3 border-t border-[#f0e6dc] flex items-center justify-between text-xs font-bold text-[#893d2d]">
-                    <span>View Project Details</span>
+                    <span>See details</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </div>
                 </div>

@@ -1,21 +1,25 @@
 import React from 'react';
+import { MEDIA } from '../../data/media';
 
 export const ImpactProof: React.FC = () => {
   const proofMoments = [
     {
-      title: 'Classroom Admission & Learning',
-      caption: 'Tuition, curriculum books, and classroom attendance.',
-      img: '/images/Education.webp',
+      title: MEDIA.colourfulTextbooks.title,
+      caption: MEDIA.colourfulTextbooks.caption,
+      img: MEDIA.colourfulTextbooks.src,
+      alt: MEDIA.colourfulTextbooks.alt,
     },
     {
-      title: 'Hot Daily School Meals',
-      caption: 'Reliable nutrition so children learn and thrive.',
-      img: '/images/Nutrition.webp',
+      title: MEDIA.lunchLane.title,
+      caption: MEDIA.lunchLane.caption,
+      img: MEDIA.lunchLane.src,
+      alt: MEDIA.lunchLane.alt,
     },
     {
-      title: 'Uniforms & Belonging',
-      caption: 'Tailored school uniforms and back-to-school essentials.',
-      img: '/images/volunteer-helping-with-donation-box1.jpeg',
+      title: MEDIA.twoGirlsNavy.title,
+      caption: MEDIA.twoGirlsNavy.caption,
+      img: MEDIA.twoGirlsNavy.src,
+      alt: MEDIA.twoGirlsNavy.alt,
     },
   ];
 
@@ -26,13 +30,13 @@ export const ImpactProof: React.FC = () => {
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
           <span className="text-[#893d2d] text-xs font-bold uppercase tracking-wider block mb-1">
-            Evidence of the Work
+            Photos
           </span>
           <h2 className="text-2xl sm:text-3xl font-bold text-[#201a18] tracking-tight mb-1.5">
-            See the difference we're making in Kenya.
+            From Westhill
           </h2>
           <p className="text-xs sm:text-sm text-[#59524e] font-medium">
-            Real people. Real work. Real Kenya.
+            Westhill Community School in Kibera is one of the places your gift goes.
           </p>
         </div>
 
@@ -46,7 +50,7 @@ export const ImpactProof: React.FC = () => {
               <div className="aspect-[16/10] overflow-hidden bg-stone-200">
                 <img
                   src={moment.img}
-                  alt={moment.title}
+                  alt={moment.alt}
                   className="w-full h-full object-cover"
                   loading="lazy"
                 />

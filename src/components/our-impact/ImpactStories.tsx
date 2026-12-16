@@ -1,4 +1,5 @@
 import React from 'react';
+import { MEDIA } from '../../data/media';
 import { MapPin, ArrowRight, Heart } from 'lucide-react';
 
 interface ImpactStoriesProps {
@@ -10,46 +11,46 @@ export const ImpactStories: React.FC<ImpactStoriesProps> = ({
 }) => {
   const verifiedStories = [
     {
-      id: 'story-amani',
-      name: "Children at Amani Home",
-      community: "Amani Children's Home · Kenya",
-      category: 'Education & Care',
-      image: '/images/field-students-10.jpg',
-      imageAlt: "Children at Amani Children's Home equipped with educational care and school support in Kenya",
+      id: 'story-sanitation',
+      name: 'New washrooms at Westhill',
+      community: 'Westhill · Kibera, Nairobi',
+      category: 'Washrooms',
+      image: MEDIA.washroomFilmPoster.src,
+      imageAlt: MEDIA.washroomFilmPoster.alt,
       whatWasHappening:
-        'Children arriving at the home faced interrupted school careers due to extreme household poverty and missing fees.',
+        'Westhill’s toilets were iron-sheet stalls with dirt floors. Someone had written “Girls toilet please” on the wall.',
       whatFurahaDid:
-        'Provided direct school fee payments, supplied exercise books, stationery, and supported daily meal needs.',
+        'Paid for a new washroom block, built by local workers.',
       whatHappenedNext:
-        'Children resumed regular schooling and continue their studies in a supportive, stable environment.',
+        'The new washrooms are in use.',
     },
     {
       id: 'story-westhill',
-      name: 'Students in West Hill',
-      community: 'West Hill Community · Kenya',
-      category: 'Nutrition & Learning',
-      image: '/images/field-outreach-15.jpg',
-      imageAlt: 'Food care supplies and students in West Hill community Kenya',
+      name: 'New books at Westhill',
+      community: 'Westhill · Kibera, Nairobi',
+      category: 'Books',
+      image: MEDIA.agricultureBook.src,
+      imageAlt: MEDIA.agricultureBook.alt,
       whatWasHappening:
-        'Food shortages and lack of learning supplies made consistent daily study difficult for vulnerable learners.',
+        'Textbooks are expensive, and many Westhill families can’t afford them.',
       whatFurahaDid:
-        'Coordinated staple food boxes (maize, beans, cooking oil) and supplied core learning textbooks.',
+        'Bought workbooks and textbooks for the pupils.',
       whatHappenedNext:
-        'Students receive reliable daily nutrition and have essential learning books to prepare for class lessons.',
+        'The pupils have their own books for the term.',
     },
     {
-      id: 'story-sanitation',
-      name: 'Sanitation & Living Dignity',
-      community: "Amani Children's Home · Kenya",
-      category: 'Infrastructure & Health',
-      image: '/images/video_frame_materials.jpg',
-      imageAlt: 'Plumbing materials and infrastructure fixtures delivered to Amani Children’s Home',
+      id: 'story-amani',
+      name: 'A home at Amani',
+      community: "Amani Children's Home",
+      category: 'Care',
+      image: MEDIA.amaniTwoBoys.src,
+      imageAlt: MEDIA.amaniTwoBoys.alt,
       whatWasHappening:
-        'Outdated washroom facilities and limited plumbing posed hygiene and health challenges for residential children.',
+        'Amani is a home for children who have lost their parents or cannot live with family.',
       whatFurahaDid:
-        'Funded construction and plumbing repairs for modern, hygienic washroom blocks with clean water access.',
+        'Helps pay for the children’s schooling and meals.',
       whatHappenedNext:
-        'Children now have clean, dignified, private sanitation facilities that protect daily health and wellbeing.',
+        'The children can stay in school.',
     },
   ];
 
@@ -63,10 +64,10 @@ export const ImpactStories: React.FC<ImpactStoriesProps> = ({
             Community Stories
           </span>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#201a18] tracking-tight mb-3">
-            Stories from the people we walk alongside.
+            Stories
           </h2>
           <p className="text-sm sm:text-base text-[#59524e] font-normal leading-relaxed">
-            Everyday accounts of practical assistance, education support, and community companionship in Kenya.
+            What was needed, and what Furaha did.
           </p>
         </div>
 
@@ -141,7 +142,7 @@ export const ImpactStories: React.FC<ImpactStoriesProps> = ({
                 >
                   <span className="flex items-center gap-1.5">
                     <Heart className="w-3.5 h-3.5" />
-                    <span>Support similar assistance</span>
+                    <span>Give to this work</span>
                   </span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>

@@ -7,7 +7,7 @@ export const HumanReality: React.FC = () => {
       item: 'A uniform',
       keyword: 'Confidence',
       description:
-        'A uniform can mean being able to walk through the school gate feeling ready to belong.',
+        'A uniform means walking through the gate looking like everyone else.',
       icon: Shirt,
       accent: 'bg-amber-50 text-amber-800 border-amber-200/80',
     },
@@ -15,7 +15,7 @@ export const HumanReality: React.FC = () => {
       item: 'A meal',
       keyword: 'Energy',
       description:
-        'Nutrition can help a child concentrate, learn and grow.',
+        'Hungry children struggle to concentrate.',
       icon: Utensils,
       accent: 'bg-orange-50 text-orange-800 border-orange-200/80',
     },
@@ -23,7 +23,7 @@ export const HumanReality: React.FC = () => {
       item: 'Books',
       keyword: 'Participation',
       description:
-        'Learning materials give a child the tools to take part in school.',
+        'Without books, a child can’t follow the lesson.',
       icon: BookOpen,
       accent: 'bg-emerald-50 text-emerald-800 border-emerald-200/80',
     },
@@ -51,10 +51,10 @@ export const HumanReality: React.FC = () => {
         {/* Section Heading */}
         <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
           <span className="text-[#893d2d] text-xs font-bold uppercase tracking-wider block mb-1">
-            The Human Reality
+            What it pays for
           </span>
           <h2 className="text-2xl sm:text-3xl font-bold text-[#201a18] tracking-tight">
-            For a child, school is more than a classroom.
+            What a child needs for school
           </h2>
         </div>
 
@@ -92,10 +92,10 @@ export const HumanReality: React.FC = () => {
         {/* Section Closing Thought */}
         <div className="text-center max-w-xl mx-auto pt-4 border-t border-[#f2e6dc]">
           <h3 className="text-lg sm:text-xl font-bold text-[#201a18] mb-0.5">
-            These aren't extras.
+            Each of these costs money.
           </h3>
           <p className="text-sm sm:text-base text-[#717275] font-normal">
-            They're part of what helps a child keep moving forward.
+            Many families in Kibera can’t cover them all.
           </p>
         </div>
 

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mail, Shield, Heart } from 'lucide-react';
+import { Mail, Heart } from 'lucide-react';
 import { FurahaLogo } from './FurahaLogo';
 import { NewsletterSubscribe } from './NewsletterSubscribe';
 
@@ -62,7 +62,7 @@ export const Footer: React.FC<FooterProps> = ({
             <FurahaLogo variant="white" size="sm" showText={true} />
             <div className="mt-3">
               <p className="text-white/85 text-xs sm:text-[13px] leading-relaxed max-w-xs font-normal">
-                Faith in Action. Hope in Every Life. Reaching overlooked children across Africa with holistic care.
+                Helping overlooked children in Kenya stay in school, fed and loved.
               </p>
               {onOpenDonate && (
                 <button
@@ -102,7 +102,7 @@ export const Footer: React.FC<FooterProps> = ({
                     id="footer-link-who-we-serve"
                     className="footer-menu-link text-left cursor-pointer text-xs sm:text-[13px]"
                   >
-                    Who We Serve (Kenya)
+                    Who We Serve
                   </button>
                 </li>
               )}
@@ -113,7 +113,7 @@ export const Footer: React.FC<FooterProps> = ({
                     id="footer-link-our-work"
                     className="footer-menu-link text-left cursor-pointer text-xs sm:text-[13px]"
                   >
-                    Our Work (Kenya)
+                    Our Work
                   </button>
                 </li>
               )}
@@ -124,7 +124,7 @@ export const Footer: React.FC<FooterProps> = ({
                     id="footer-link-our-impact"
                     className="footer-menu-link text-left cursor-pointer text-xs sm:text-[13px]"
                   >
-                    Our Impact (Kenya)
+                    Our Impact
                   </button>
                 </li>
               )}
@@ -135,7 +135,7 @@ export const Footer: React.FC<FooterProps> = ({
                     id="footer-link-gallery"
                     className="footer-menu-link text-left cursor-pointer text-xs sm:text-[13px]"
                   >
-                    Media Gallery (Kenya)
+                    Gallery
                   </button>
                 </li>
               )}
@@ -173,7 +173,7 @@ export const Footer: React.FC<FooterProps> = ({
                     id="footer-link-donate"
                     className="footer-menu-link text-left cursor-pointer text-xs sm:text-[13px] font-semibold text-white underline underline-offset-4"
                   >
-                    Give & Tangible Sponsorship Tiers
+                    Ways to give
                   </button>
                 </li>
               )}
@@ -199,7 +199,7 @@ export const Footer: React.FC<FooterProps> = ({
               </a>
 
               <p className="text-white/80 text-xs sm:text-[13px] mt-2 leading-relaxed font-normal">
-                Kenya, East Africa • Global Partner Network
+                Kenya
               </p>
             </div>
           </div>
@@ -210,18 +210,9 @@ export const Footer: React.FC<FooterProps> = ({
         <div className="site-footer-bottom -mx-4 sm:-mx-8 px-4 sm:px-8">
           <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
             <p id="footer-copyright" className="copyright-text mb-0 text-xs text-white/80">
-              Copyright © 2025 Furaha Ministries Charity Org.
+              © {new Date().getFullYear()} Furaha Ministries
             </p>
             <div className="flex flex-wrap items-center justify-center sm:justify-end gap-3 sm:gap-4 text-xs text-white/80">
-              {onOpenTechStack && (
-                <button
-                  onClick={onOpenTechStack}
-                  className="hover:text-white transition-colors cursor-pointer flex items-center gap-1"
-                >
-                  <Shield className="w-3 h-3 text-white/80" />
-                  <span>Platform & Trust</span>
-                </button>
-              )}
             </div>
           </div>
         </div>

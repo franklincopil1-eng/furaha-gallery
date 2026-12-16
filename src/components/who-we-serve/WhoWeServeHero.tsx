@@ -69,7 +69,7 @@ export const WhoWeServeHero: React.FC<WhoWeServeHeroProps> = ({
             <source srcSet="/images/field-students-10.webp" type="image/webp" />
             <img
               src="/images/field-students-10.jpg"
-              alt="Community children and students in Kenya supported by Furaha Ministries"
+              alt="Two women standing together in front of a stone wall in Kenya"
               className="w-full h-full object-cover object-[center_32%] scale-[1.03] filter blur-[1px] sm:blur-[1.5px]"
               loading="eager"
               fetchPriority="high"

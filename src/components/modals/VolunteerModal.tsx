@@ -71,13 +71,13 @@ export const VolunteerModal: React.FC<VolunteerModalProps> = ({
           </button>
           <div className="flex items-center gap-2 text-[#f4b83e] text-xs font-bold uppercase tracking-wider mb-1">
             <Users className="w-4 h-4" />
-            <span>Join Our Mission</span>
+            <span>Volunteer</span>
           </div>
           <h3 className="text-2xl sm:text-3xl font-black font-display text-white">
             Become a Furaha Volunteer
           </h3>
           <p className="text-xs sm:text-sm text-white/85 mt-1">
-            Use your God-given gifts to walk alongside children in need.
+            Tell us how you would like to help.
           </p>
         </div>
 
@@ -156,7 +156,7 @@ export const VolunteerModal: React.FC<VolunteerModalProps> = ({
 
               <div>
                 <label className="block text-xs font-bold text-gray-700 mb-2">
-                  Areas you would love to serve in:
+                  What would you like to help with?
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                   {interestOptions.map((opt) => (
@@ -184,7 +184,7 @@ export const VolunteerModal: React.FC<VolunteerModalProps> = ({
                   rows={3}
                   value={formData.notes}
                   onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                  placeholder="Share a little bit about your background, skills, or calling..."
+                  placeholder="Tell us a bit about yourself and how you'd like to help."
                   className="w-full bg-[#fdfbf9] border border-gray-300 rounded-xl p-3 text-sm focus:ring-2 focus:ring-[#893d2d] focus:outline-none"
                 />
               </div>

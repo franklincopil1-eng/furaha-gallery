@@ -11,32 +11,32 @@ export const WorkInMotionImpact: React.FC<WorkInMotionImpactProps> = ({ onExplor
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         
         <span className="text-[#893d2d] text-xs font-bold uppercase tracking-wider block mb-1.5">
-          Accountability & Progress
+          Updates
         </span>
 
         <h2 className="text-2xl sm:text-3xl font-bold text-[#201a18] tracking-tight mb-2">
-          Tracking our work and progress
+          See what has changed
         </h2>
 
         <p className="text-xs sm:text-sm text-[#59524e] font-normal leading-relaxed mb-6 max-w-xl mx-auto">
-          We share regular updates on school attendance, food distributions, and community needs in Kenya.
+          Photos and short reports from each community are on our Impact page.
         </p>
 
         {/* 3 Practical Areas */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6 text-left">
           <div className="p-3 rounded-xl bg-[#faf8f5] border border-[#ebdcd0]">
-            <span className="text-xs font-bold text-[#201a18] block mb-0.5">School Attendance</span>
-            <span className="text-[11px] text-[#59524e]">Keeping children enrolled in class</span>
+            <span className="text-xs font-bold text-[#201a18] block mb-0.5">In school</span>
+            <span className="text-[11px] text-[#59524e]">Fees paid, so children stay in class</span>
           </div>
 
           <div className="p-3 rounded-xl bg-[#faf8f5] border border-[#ebdcd0]">
-            <span className="text-xs font-bold text-[#201a18] block mb-0.5">Meal Distribution</span>
-            <span className="text-[11px] text-[#59524e]">Regular food packages and school meals</span>
+            <span className="text-xs font-bold text-[#201a18] block mb-0.5">Meals</span>
+            <span className="text-[11px] text-[#59524e]">School lunches and food for the home</span>
           </div>
 
           <div className="p-3 rounded-xl bg-[#faf8f5] border border-[#ebdcd0]">
-            <span className="text-xs font-bold text-[#201a18] block mb-0.5">Local Mentorship</span>
-            <span className="text-[11px] text-[#59524e]">Guidance from teachers and house leaders</span>
+            <span className="text-xs font-bold text-[#201a18] block mb-0.5">Someone to talk to</span>
+            <span className="text-[11px] text-[#59524e]">Teachers and carers who know each child</span>
           </div>
         </div>
 

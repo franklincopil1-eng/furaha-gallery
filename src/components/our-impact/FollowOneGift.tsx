@@ -1,43 +1,44 @@
 import React from 'react';
+import { MEDIA } from '../../data/media';
 import { Search, Users, Gift, TrendingUp, ArrowRight, Info } from 'lucide-react';
 
 export const FollowOneGift: React.FC = () => {
   const steps = [
     {
       step: '01',
-      title: 'A need is identified',
+      title: 'A teacher tells us',
       description:
-        'Local caregivers, teachers, or community partners notice a child facing school interruption, lack of textbooks, or meal scarcity.',
+        'A teacher or carer tells us a child is about to miss school, has no books, or is going hungry.',
       icon: Search,
-      image: '/images/Education.webp',
-      imageAlt: 'Students and caregivers in a Kenyan classroom identifying learning needs',
+      image: MEDIA.emptyBrokenClassroom.src,
+      imageAlt: MEDIA.emptyBrokenClassroom.alt,
     },
     {
       step: '02',
-      title: 'The community responds',
+      title: 'We agree what helps',
       description:
-        'Furaha coordinates with trusted on-ground leaders to assess real requirements and determine practical assistance.',
+        'We talk it through with the school or the home and decide what will make the difference.',
       icon: Users,
-      image: '/images/field-community-6.jpg',
-      imageAlt: 'Local school leaders and educators coordinating student support in Kenya',
+      image: MEDIA.visitUpperClass.src,
+      imageAlt: MEDIA.visitUpperClass.alt,
     },
     {
       step: '03',
-      title: 'Practical support is provided',
+      title: 'We pay for it',
       description:
-        'School tuition is paid, essential learning materials and textbooks are supplied, and food stores are replenished.',
+        'The fees are paid, the books are bought, and food goes into the store.',
       icon: Gift,
-      image: '/images/volunteer-helping-with-donation-box1.jpeg',
-      imageAlt: 'Providing food and essential supplies in Kenya',
+      image: MEDIA.newBackpacks.src,
+      imageAlt: MEDIA.newBackpacks.alt,
     },
     {
       step: '04',
-      title: 'The work continues',
+      title: 'We come back',
       description:
-        'The child remains consistently in class, receives steady nourishment, and is mentored with dignity in Christian faith.',
+        'Next term we check in again, and keep going for as long as help is needed.',
       icon: TrendingUp,
-      image: '/images/volunteer-selecting-organizing-clothes-donations-charity.jpg',
-      imageAlt: 'Youth care and mentorship in community outreach in Kenya',
+      image: MEDIA.classExerciseBooks.src,
+      imageAlt: MEDIA.classExerciseBooks.alt,
     },
   ];
 
@@ -48,16 +49,16 @@ export const FollowOneGift: React.FC = () => {
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
           <span className="text-[#893d2d] text-xs font-bold uppercase tracking-wider block mb-2">
-            The Journey of Support
+            How a gift is used
           </span>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#201a18] tracking-tight mb-3">
-            From a need to a response.
+            An example
           </h2>
           
           {/* Transparent disclaimer banner */}
           <div className="inline-flex items-center gap-2 bg-[#faf8f5] border border-[#ebdcd0] px-4 py-2 rounded-full text-xs text-[#59524e] mt-1">
             <Info className="w-3.5 h-3.5 text-[#893d2d] shrink-0" />
-            <span>A simplified example of how support can become practical action.</span>
+            <span>This is roughly how it goes for one child.</span>
           </div>
         </div>
 

@@ -4,14 +4,14 @@ import { Camera, MapPin, HeartHandshake, BookOpen } from 'lucide-react';
 export const ImpactAtAGlance: React.FC = () => {
   const stats = [
     {
-      title: 'Field Journal',
-      subtitle: 'Documented directly from community partners',
+      title: 'Photos and reports',
+      subtitle: 'From our visits to each community',
       icon: Camera,
       tag: 'Field Notes',
     },
     {
       title: 'Kenya',
-      subtitle: 'Grounded in partner schools and local communities',
+      subtitle: 'Nairobi and Kisumu',
       icon: MapPin,
       tag: 'Locations',
     },
@@ -37,14 +37,14 @@ export const ImpactAtAGlance: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
           <div>
             <span className="text-[#893d2d] text-xs font-bold uppercase tracking-wider block mb-1">
-              Field Documentation
+              At a glance
             </span>
             <h2 className="text-xl sm:text-2xl font-bold text-[#201a18] tracking-tight">
-              Work across our partners
+              Where we work
             </h2>
           </div>
           <p className="text-xs sm:text-sm text-[#717275] max-w-md font-normal">
-            Ground-level initiatives meeting everyday needs across partner schools and homes in Kenya.
+            Fees, meals and care at a school in Nairobi and a children’s home in Kisumu.
           </p>
         </div>
 

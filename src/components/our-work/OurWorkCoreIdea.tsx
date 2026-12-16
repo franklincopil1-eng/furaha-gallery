@@ -5,22 +5,22 @@ export const OurWorkCoreIdea: React.FC = () => {
   const needs = [
     {
       title: 'Education',
-      description: 'School fees and learning supplies help children stay in the classroom.',
+      description: 'School fees, uniforms and books.',
       icon: BookOpen,
     },
     {
       title: 'Nutrition',
-      description: 'Consistent food provides the daily nourishment needed to focus and learn.',
+      description: 'School lunches and food for the home.',
       icon: Utensils,
     },
     {
       title: 'Mentorship & Care',
-      description: 'Guidance and practical care help young people navigate daily challenges.',
+      description: 'Visits and check-ins.',
       icon: HeartHandshake,
     },
     {
       title: 'Christian Faith',
-      description: 'Discipleship and spiritual encouragement provide enduring hope in Christ.',
+      description: 'Bible lessons and prayer.',
       icon: Compass,
     },
   ];
@@ -30,15 +30,15 @@ export const OurWorkCoreIdea: React.FC = () => {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         
         <span className="text-[#893d2d] text-xs font-bold uppercase tracking-wider block mb-1.5">
-          Holistic Approach
+          The four areas
         </span>
 
         <h2 className="text-2xl sm:text-3xl font-bold text-[#201a18] tracking-tight mb-3">
-          A child needs more than one thing.
+          What we pay for
         </h2>
 
         <p className="text-xs sm:text-sm text-[#59524e] leading-relaxed mb-8 max-w-xl mx-auto font-normal">
-          Furaha brings education, nutrition, mentorship, and Christian faith together so children have the practical foundation to learn and grow.
+          School fees and books, meals, care, and Bible lessons.
         </p>
 
         {/* 4 Pillars Summary Grid */}

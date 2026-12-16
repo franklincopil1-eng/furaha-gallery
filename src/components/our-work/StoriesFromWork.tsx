@@ -1,4 +1,5 @@
 import React from 'react';
+import { MEDIA } from '../../data/media';
 import { MapPin, ArrowRight, BookOpen, Utensils, Heart } from 'lucide-react';
 
 interface StoriesFromWorkProps {
@@ -10,41 +11,41 @@ export const StoriesFromWork: React.FC<StoriesFromWorkProps> = ({ onExploreImpac
     {
       id: 1,
       elementId: 'spotlight-education',
-      title: 'School Attendance & Learning Supplies',
-      location: 'West Hill · Kenya',
-      image: '/images/classimage-1.jpeg',
-      imageWebp: '/images/classimage-1.webp',
-      imageAlt: 'Classroom lesson in progress with students and teachers in Kenya',
+      title: 'Books for the term',
+      location: 'Westhill · Kibera',
+      image: MEDIA.salimNewTextbooks.src,
+      imageWebp: MEDIA.salimNewTextbooks.webp,
+      imageAlt: MEDIA.salimNewTextbooks.alt,
       icon: BookOpen,
       category: 'Education Support',
       description:
-        'Helping children stay in the classroom through school fee assistance, textbooks, and basic academic supplies in partner communities.',
+        'School fees, textbooks and supplies for Westhill pupils. Teacher Salim with some of the new books.',
     },
     {
       id: 2,
       elementId: 'spotlight-nutrition',
-      title: 'Daily Meal & Nutrition Provisions',
-      location: 'Kenya',
-      image: '/images/Nutrition.png',
-      imageWebp: '/images/Nutrition.webp',
-      imageAlt: 'Food care packages, hot meals, and nutrition support in Kenya',
+      title: 'Lunch at Westhill',
+      location: 'Westhill · Kibera',
+      image: MEDIA.lunchLane.src,
+      imageWebp: MEDIA.lunchLane.webp,
+      imageAlt: MEDIA.lunchLane.alt,
       icon: Utensils,
       category: 'Nutrition Support',
       description:
-        'Supporting partner children’s centers and local households with staple food supplies and reliable daily meals.',
+        'We help pay for lunch at Westhill.',
     },
     {
       id: 3,
       elementId: 'spotlight-residential',
-      title: 'Residential Care & Safe Sanctuary',
-      location: "Amani Children's Home · Kenya",
-      image: '/images/field-community-6.jpg',
-      imageWebp: '/images/field-community-6.webp',
-      imageAlt: 'Caregivers and children gathering in community fellowship at Amani',
+      title: 'A home at Amani',
+      location: "Amani Children's Home",
+      image: MEDIA.amaniTwoToddlers.src,
+      imageWebp: MEDIA.amaniTwoToddlers.webp,
+      imageAlt: MEDIA.amaniTwoToddlers.alt,
       icon: Heart,
-      category: 'Residential Care',
+      category: 'A home at Amani',
       description:
-        'Providing safe shelter, loving caregivers, nutrition, and personal guidance for vulnerable children at Amani Children’s Home.',
+        'Amani is a home for children who have lost their parents. Furaha helps pay for their schooling and meals.',
     },
   ];
 
@@ -55,13 +56,13 @@ export const StoriesFromWork: React.FC<StoriesFromWorkProps> = ({ onExploreImpac
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
           <span className="text-[#893d2d] text-xs font-bold uppercase tracking-wider block mb-1.5">
-            Initiative Spotlights
+            Examples
           </span>
           <h2 className="text-2xl sm:text-3xl font-bold text-[#201a18] tracking-tight mb-2">
-            Focus areas in action
+            At Westhill and Amani
           </h2>
           <p className="text-xs sm:text-sm text-[#59524e] font-normal leading-relaxed">
-            How our four pillars translate into practical support across partner locations in Kenya.
+            Some of the things we have paid for.
           </p>
         </div>
 

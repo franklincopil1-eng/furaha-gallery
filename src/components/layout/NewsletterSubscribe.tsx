@@ -67,11 +67,11 @@ export const NewsletterSubscribe: React.FC<NewsletterSubscribeProps> = ({
               id="newsletter-heading"
               className="text-sm sm:text-base font-bold tracking-tight text-white m-0"
             >
-              Stay Connected With Our Mission
+              Email updates
             </h4>
           </div>
           <p className="text-white/85 text-xs sm:text-[13px] leading-relaxed m-0 font-normal">
-            Subscribe for monthly field dispatches, prayer updates, and firsthand stories of hope from Kenya.
+            A short email from Kenya every month.
           </p>
         </div>
 

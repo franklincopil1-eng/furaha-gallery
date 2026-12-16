@@ -17,12 +17,12 @@ export const DataSaverToggle: React.FC<{ compact?: boolean }> = ({ compact = fal
     {
       mode: 'on',
       label: 'Data Saver On',
-      desc: 'Optimizes images, disables heavy blur, and pauses autoplay to save mobile data & battery',
+      desc: 'Smaller images, fewer effects, no autoplay',
     },
     {
       mode: 'off',
       label: 'Data Saver Off',
-      desc: 'Full animations and cinematic effects enabled',
+      desc: 'All animations and full-size images',
     },
   ];
 
@@ -65,7 +65,7 @@ export const DataSaverToggle: React.FC<{ compact?: boolean }> = ({ compact = fal
                   )}
                 </div>
                 <p className="text-[11px] text-[#717275] mt-1 leading-snug">
-                  Designed to keep Furaha fast and lightweight on budget phones and rural mobile networks in Kenya & worldwide.
+                  Uses less data on slow connections and older phones.
                 </p>
               </div>
 
@@ -110,11 +110,11 @@ export const DataSaverToggle: React.FC<{ compact?: boolean }> = ({ compact = fal
             <Gauge className="w-4 h-4" />
           </div>
           <div>
-            <h4 className="text-sm font-bold text-[#201a18]">Low Bandwidth & Battery Optimization</h4>
+            <h4 className="text-sm font-bold text-[#201a18]">Saving data</h4>
             <p className="text-xs text-[#717275]">
               {isLiteMode
-                ? 'Lite mode active: optimized for lower mobile data and smooth performance.'
-                : 'Standard mode active: high-fidelity visuals enabled.'}
+                ? 'Lite mode on: fewer animations, smaller images.'
+                : 'Standard mode: all animations and full-size images.'}
             </p>
           </div>
         </div>

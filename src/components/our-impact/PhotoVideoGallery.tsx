@@ -1,65 +1,97 @@
 import React, { useState } from 'react';
+import { MEDIA, WASHROOM_FILM, VIDEOS } from '../../data/media';
 import { Camera, MapPin, ZoomIn, Eye, Play, Film } from 'lucide-react';
 import { MediaItem, MediaLightboxModal } from './MediaLightboxModal';
 
 export const mediaItemsData: MediaItem[] = [
   {
     id: 'media-video-washroom',
-    image: '/images/video_frame_new_bathrooms.jpg',
-    imageAlt: 'Community Washroom Renovation & Transformation field video in Kenya',
-    caption: 'Community Washroom Renovation & Transformation',
-    location: 'Kenya',
-    date: 'Field Video Documentation',
-    category: 'Facility Upgrades',
+    image: MEDIA.washroomFilmPoster.src,
+    imageAlt: MEDIA.washroomFilmPoster.alt,
+    caption: WASHROOM_FILM.title,
+    location: 'Westhill · Kibera',
+    date: '2022',
+    category: 'Washrooms',
     context:
-      'Field video footage documenting the transformation from makeshift pit latrines to clean, ceramic-tiled ventilated washrooms with handwashing facilities.',
+      'Paid for by Furaha supporters and built by local workers.',
     isVideo: true,
-    videoSrc: '/videos/community-washroom-transformation.mp4',
-    duration: '0:27',
+    videoSrc: WASHROOM_FILM.src,
+    duration: WASHROOM_FILM.duration,
   },
   {
     id: 'media-1',
-    image: '/images/field-outreach-18.jpg',
-    imageAlt: 'Furaha team and children gathered together in Christian fellowship and encouragement in Kenya',
-    caption: 'Christian fellowship, encouragement, and community gathering',
-    location: 'Kenya',
-    date: 'Field Documentation',
-    category: 'Faith & Discipleship',
-    context:
-      'Spiritual mentorship, prayer fellowship, and scripture engagement encouraging children with hope in Christ.',
+    image: MEDIA.visitPupilsStanding.src,
+    imageAlt: MEDIA.visitPupilsStanding.alt,
+    caption: MEDIA.visitPupilsStanding.title,
+    location: 'Westhill · Kibera',
+    date: MEDIA.visitPupilsStanding.date,
+    category: 'Faith',
+    context: MEDIA.visitPupilsStanding.caption,
   },
   {
     id: 'media-2',
-    image: '/images/field-classroom-4.jpg',
-    imageAlt: "Students engaged in classroom study at Amani Children's Home in Kenya",
-    caption: 'Students engaged in classroom study and learning at Amani',
-    location: "Amani Children's Home",
-    date: 'Field Documentation',
-    category: 'Education Support',
-    context:
-      'Learners utilizing school textbooks, stationery, and classroom support provided through community partner initiatives.',
+    image: MEDIA.classBoard.src,
+    imageAlt: MEDIA.classBoard.alt,
+    caption: MEDIA.classBoard.title,
+    location: 'Westhill · Kibera',
+    date: MEDIA.classBoard.date,
+    category: 'Classrooms',
+    context: MEDIA.classBoard.caption,
   },
   {
     id: 'media-3',
-    image: '/images/field-community-5.jpg',
-    imageAlt: 'Food care, nutrition, and meal distribution in Kenya',
-    caption: 'Staple grain supplies and food pantry distribution',
-    location: 'West Hill Community',
-    date: 'Field Documentation',
-    category: 'Nutrition Program',
-    context:
-      'Coordinating staple food supplies and essential dry groceries to ensure children receive steady, nutritious daily meals.',
+    image: MEDIA.lunchPlates.src,
+    imageAlt: MEDIA.lunchPlates.alt,
+    caption: MEDIA.lunchPlates.title,
+    location: 'Westhill · Kibera',
+    date: MEDIA.lunchPlates.date,
+    category: 'Meals',
+    context: MEDIA.lunchPlates.caption,
   },
   {
     id: 'media-4',
-    image: '/images/video_frame_new_bathrooms.jpg',
-    imageAlt: 'Completed modern washroom and sanitation block at Amani Children’s Home',
-    caption: 'Modern washroom and sanitation facility completion',
-    location: "Amani Children's Home",
-    date: 'Field Documentation',
-    category: 'Facility Upgrades',
-    context:
-      'Completed sanitary washroom blocks, secure plumbing, and clean water access ensuring dignity and health for residential children.',
+    image: MEDIA.windowBeforeAfter.src,
+    imageAlt: MEDIA.windowBeforeAfter.alt,
+    caption: MEDIA.windowBeforeAfter.title,
+    location: 'Kibera, Nairobi',
+    date: MEDIA.windowBeforeAfter.date,
+    category: 'Repairs',
+    context: MEDIA.windowBeforeAfter.caption,
+  },
+  ...VIDEOS.filter((v) => ['amani-children-say-hello', 'amani-singing', 'kibera-library-books-handover'].includes(v.id)).map(
+    (v): MediaItem => ({
+      id: `media-video-${v.id}`,
+      image: v.poster,
+      imageAlt: v.title,
+      caption: v.title,
+      location: v.place === 'amani' ? 'Amani Children’s Home' : v.placeLabel,
+      date: v.date,
+      category: v.place === 'amani' ? "Children's Home" : 'Books',
+      context: v.caption,
+      isVideo: true,
+      videoSrc: v.src,
+      duration: v.duration,
+    }),
+  ),
+  {
+    id: 'media-5',
+    image: MEDIA.newUniformsGarden.src,
+    imageAlt: MEDIA.newUniformsGarden.alt,
+    caption: MEDIA.newUniformsGarden.title,
+    location: MEDIA.newUniformsGarden.placeLabel,
+    date: MEDIA.newUniformsGarden.date,
+    category: 'Uniforms',
+    context: MEDIA.newUniformsGarden.caption,
+  },
+  {
+    id: 'media-6',
+    image: MEDIA.amaniTwoBoys.src,
+    imageAlt: MEDIA.amaniTwoBoys.alt,
+    caption: MEDIA.amaniTwoBoys.title,
+    location: 'Amani Children’s Home',
+    date: MEDIA.amaniTwoBoys.date,
+    category: "Children's Home",
+    context: MEDIA.amaniTwoBoys.caption,
   },
 ];
 
@@ -73,13 +105,13 @@ export const PhotoVideoGallery: React.FC = () => {
         {/* Section Header */}
         <div className="max-w-3xl mb-10 sm:mb-14">
           <span className="text-[#893d2d] text-xs font-bold uppercase tracking-wider block mb-2">
-            Field Evidence
+            Photos
           </span>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#201a18] tracking-tight mb-3">
-            Photographs & Video from the Ground
+            Photos and video from our visits
           </h2>
           <p className="text-sm sm:text-base text-[#59524e] font-normal leading-relaxed">
-            Every image and video accurately describes what is known from genuine Furaha activities, infrastructure projects, and community visits in Kenya.
+            From Westhill, Amani and a library in Kibera. Tap any of them to see it larger.
           </p>
         </div>
 
@@ -151,7 +183,7 @@ export const PhotoVideoGallery: React.FC = () => {
                 <div className="flex items-center justify-between text-[11px] text-[#717275] pt-2 border-t border-[#ebdcd0]/60">
                   <span className="flex items-center gap-1">
                     <Camera className="w-3 h-3 text-[#893d2d]" />
-                    <span>Field Photo</span>
+                    <span>{item.isVideo ? 'Video' : 'Photo'}</span>
                   </span>
                   <span className="text-[#893d2d] font-semibold text-[11px] flex items-center gap-1">
                     <Eye className="w-3 h-3" />
